@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;400;500;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-tertiary-fixed-variant": "#545873",
+              "inverse-on-surface": "#9b9d9e",
+              "tertiary-container": "#dadefe",
+              "on-tertiary": "#faf8ff",
+              "on-surface-variant": "#586064",
+              "tertiary-fixed": "#dadefe",
+              "secondary": "#48617e",
+              "on-error-container": "#752121",
+              "surface-dim": "#d1dce0",
+              "tertiary": "#595e78",
+              "primary": "#545e76",
+              "on-primary-fixed-variant": "#515c73",
+              "secondary-fixed": "#d1e4ff",
+              "surface-bright": "#f8f9fa",
+              "error-dim": "#4e0309",
+              "on-error": "#fff7f6",
+              "surface-container-low": "#f1f4f6",
+              "secondary-container": "#d1e4ff",
+              "surface": "#f8f9fa",
+              "background": "#f8f9fa",
+              "error": "#9f403d",
+              "on-secondary-fixed": "#27415d",
+              "tertiary-dim": "#4d526c",
+              "outline-variant": "#abb3b7",
+              "primary-fixed-dim": "#c9d4f0",
+              "on-tertiary-fixed": "#383c55",
+              "surface-container": "#eaeff1",
+              "inverse-surface": "#0c0f10",
+              "surface-container-lowest": "#ffffff",
+              "on-background": "#2b3437",
+              "on-tertiary-container": "#4a4f69",
+              "tertiary-fixed-dim": "#ccd0ef",
+              "on-secondary": "#f7f9ff",
+              "on-secondary-fixed-variant": "#445d7b",
+              "primary-container": "#d7e2ff",
+              "primary-dim": "#48526a",
+              "surface-variant": "#dbe4e7",
+              "surface-tint": "#545e76",
+              "secondary-fixed-dim": "#bdd7f9",
+              "primary-fixed": "#d7e2ff",
+              "on-surface": "#2b3437",
+              "surface-container-high": "#e3e9ec",
+              "secondary-dim": "#3c5572",
+              "surface-container-highest": "#dbe4e7",
+              "on-primary-fixed": "#353f56",
+              "error-container": "#fe8983",
+              "outline": "#737c7f",
+              "on-secondary-container": "#3a5470",
+              "on-primary": "#f7f7ff",
+              "on-primary-container": "#475269",
+              "inverse-primary": "#d7e2ff"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+      }
+      body {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body">
+<!-- Top Navigation Bar -->
+<nav class="fixed top-0 w-full z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl shadow-[0_20px_40px_rgba(43,52,55,0.06)]">
+<div class="flex justify-between items-center px-12 py-6 w-full max-w-[1920px] mx-auto">
+<div class="text-2xl font-black tracking-tighter text-[#2b3437] dark:text-white font-['Manrope']">
+                ZALARIS
+            </div>
+<div class="hidden md:flex items-center gap-12">
+<a class="text-[#2b3437] dark:text-white border-b-2 border-[#545e76] pb-1 font-['Manrope'] tracking-tight font-medium hover:opacity-70 transition-all duration-300 ease-out" href="#">Collections</a>
+<a class="text-[#545e76]/70 dark:text-slate-400 hover:text-[#2b3437] font-['Manrope'] tracking-tight font-medium transition-all duration-300 ease-out" href="#">New Arrivals</a>
+<a class="text-[#545e76]/70 dark:text-slate-400 hover:text-[#2b3437] font-['Manrope'] tracking-tight font-medium transition-all duration-300 ease-out" href="#">Archive</a>
+<a class="text-[#545e76]/70 dark:text-slate-400 hover:text-[#2b3437] font-['Manrope'] tracking-tight font-medium transition-all duration-300 ease-out" href="#">Sustainability</a>
+</div>
+<div class="flex items-center gap-6">
+<button class="text-[#545e76] dark:text-slate-300 hover:opacity-70 transition-all duration-300 scale-95 active:scale-100">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+</button>
+<button class="relative text-[#545e76] dark:text-slate-300 hover:opacity-70 transition-all duration-300 scale-95 active:scale-100">
+<span class="material-symbols-outlined" data-icon="shopping_bag">shopping_bag</span>
+<span class="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[10px] text-on-primary">2</span>
+</button>
+</div>
+</div>
+</nav>
+<main class="pt-32 pb-24">
+<!-- Breadcrumbs -->
+<div class="max-w-[1920px] mx-auto px-12 mb-8">
+<nav class="flex gap-2 text-xs uppercase tracking-widest text-on-surface-variant/60 font-label">
+<a class="hover:text-primary transition-colors" href="#">Home</a>
+<span>/</span>
+<a class="hover:text-primary transition-colors" href="#">Collections</a>
+<span>/</span>
+<span class="text-on-surface">Signature Obsidian Hoodie</span>
+</nav>
+</div>
+<!-- Product Hero Section -->
+<section class="max-w-[1920px] mx-auto px-12 grid grid-cols-1 lg:grid-cols-12 gap-16">
+<!-- Gallery: Thumbnail Column (Hidden on mobile) + Main Image -->
+<div class="lg:col-span-7 flex gap-6">
+<div class="hidden md:flex flex-col gap-4 w-24">
+<div class="aspect-[3/4] bg-surface-container overflow-hidden group cursor-pointer transition-transform hover:scale-[1.02]">
+<img class="w-full h-full object-cover" data-alt="Close up detail of high quality heavyweight black cotton fabric with subtle texture and premium stitching" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6RCaGp5W2gVvXokuCQpYGwa5ZEmB7LzkpG5GrPkcblTLgalfU4smqLmWyox6l4t0XQAdQBk0ma6BAGdTdVOH4H2Eqyit0MJN__M9btYFbCGDBrxv_srHUDPhwgTKjg_t_SG-P61oxsWoC54lLkOg-M0Bm5dNdwZ8piziC_eS6tFHuukx7XkScdcd8rjuhm5NJ13OUCZQcJNNudg-i0_bsuwUbfehhsYNyxqCytLoevUqfWZy6TMd-7L9MOMpW-GgiaueJckapfBs"/>
+</div>
+<div class="aspect-[3/4] bg-surface-container overflow-hidden group cursor-pointer transition-transform hover:scale-[1.02]">
+<img class="w-full h-full object-cover" data-alt="Model wearing a minimalist black oversized hoodie standing in a bright architectural space with soft shadows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBoGJENelJO3YJyhIZSKWKEPPWfDgsDnLkEwEOWof4wZSvaxkycu2R5t9jgRHnuZpDMAGEoJtTrqfVMhrrgVlfOBnWrJPvkH7IpIlJNXBA0-jmm70xdbY1Hvud5TjDLDeuYAVqhKqutoZ5AN60RoCcRSVmSvD4BrsaRH8Ub1Rbyp8d-svLdB3i969RwZJWYzAXmGIGiORjuWAQqtmjsHeQ0Q6cPFsTCjF6oaXP4ZLhfoGxYNMpCwXbK5irZ-8jCgJUbbLnESnN6c0k"/>
+</div>
+<div class="aspect-[3/4] bg-surface-container overflow-hidden group cursor-pointer transition-transform hover:scale-[1.02]">
+<img class="w-full h-full object-cover" data-alt="Rear view of a black luxury hoodie showing clean silhouette and architectural hood construction" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxvaLMY1OAOSCsNPBscj2moO7DVjhCn6SKzGbV8gTjAaRf1J8L7FOFjb9DeIxbtRj56ykcPdJ1NKSHxgWJ6KEbfrZn3cpu4OH2aGOe3pghdKhNFE-Y71k7M-ZVec-IS84jOsniekcKKEslibN0wpQl8bAN4UXd0X1MCYqcQkZTSVf6js4ugJ57IGSvr_ELLj2wEAwqkeOZhx5KN-y19IrO_jrxIuhh8FK8AWKjxPq5526GgMTJ_UlU-IDNJjOCyoVJyCwrt3FCYtY"/>
+</div>
+<div class="aspect-[3/4] bg-surface-container overflow-hidden group cursor-pointer transition-transform hover:scale-[1.02]">
+<img class="w-full h-full object-cover" data-alt="Studio shot of a folded black premium hoodie on a clean light gray surface emphasizing fabric weight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDIWqrsctJlR15EY3uiOZfojWiaPzT0felCvaVSMXMcGNVihWndkdy8G13kGOL2nONgOQa52dFAcA8Zxa3zBVjPrAcXdtBoJFObM5stK2VFqW3KmWvUn29J1cen_hzAIx8lxBAuoiivJmAknGtPu0rSyRX5OzDpkgHclM96lOTQHQO_culk-vutrI2ruJcDEsXm-9rUMflOEbXDCFAQmsINQdRu1Rbtz6JLcI786LeoI5R0zLPtdayr0xcOkfYINjizESiB8C9ZW24"/>
+</div>
+</div>
+<div class="flex-1 bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover aspect-[4/5]" data-alt="High resolution architectural product shot of the Zalaris Signature Obsidian Hoodie against a neutral studio background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCiyicd6JB4staCNVY6oXzUW7S7FhY2_x6JPGnq-dSn7QEPGiczkDsrlwd5KYL7qrP72F6_gANOMKfp1Y5htXoilxaTh0vvNUyZnUJByZo9arHOrrIHiGzHp8w_4FfQAHpxmPe5xeQaUTEvixkWuVHLDV7bv2O3YCHN4hJ9Zu5w45M0Pmnx6BC25DIqn8-6No-T3k1hfXOy2dWuCYdCHMpSHvxaweswrCytS7Otr7nDXAIXeFXeHhpyWxnulQrn214OZzyvXcqhAmI"/>
+</div>
+</div>
+<!-- Product Details -->
+<div class="lg:col-span-5 flex flex-col">
+<div class="mb-12">
+<span class="text-xs uppercase tracking-[0.2em] text-primary font-label font-bold mb-4 block">Core Collection</span>
+<h1 class="text-5xl font-extrabold font-headline tracking-tighter text-on-background mb-4">Signature Obsidian Hoodie</h1>
+<p class="text-2xl font-light text-on-surface-variant/80 font-headline">$285.00</p>
+</div>
+<!-- Product Configuration -->
+<div class="space-y-10">
+<!-- Color Selector -->
+<div>
+<div class="flex justify-between items-center mb-4">
+<span class="text-xs uppercase tracking-widest font-label text-on-surface-variant">Color: Obsidian Black</span>
+</div>
+<div class="flex gap-3">
+<button class="w-8 h-8 rounded-full bg-[#1a1a1a] ring-2 ring-primary ring-offset-4 ring-offset-background"></button>
+<button class="w-8 h-8 rounded-full bg-[#4a4a4a] hover:scale-110 transition-transform"></button>
+<button class="w-8 h-8 rounded-full bg-[#f0f0f0] hover:scale-110 transition-transform"></button>
+</div>
+</div>
+<!-- Size Selector -->
+<div>
+<div class="flex justify-between items-center mb-4">
+<span class="text-xs uppercase tracking-widest font-label text-on-surface-variant">Size</span>
+<button class="text-[10px] uppercase tracking-widest font-bold text-primary underline underline-offset-4">Size Guide</button>
+</div>
+<div class="grid grid-cols-4 gap-2">
+<button class="py-4 border border-outline-variant/30 text-xs font-medium hover:border-primary transition-colors uppercase tracking-widest">S</button>
+<button class="py-4 border-2 border-primary text-xs font-bold text-on-background bg-surface-container-low transition-colors uppercase tracking-widest">M</button>
+<button class="py-4 border border-outline-variant/30 text-xs font-medium hover:border-primary transition-colors uppercase tracking-widest">L</button>
+<button class="py-4 border border-outline-variant/30 text-xs font-medium hover:border-primary transition-colors uppercase tracking-widest opacity-40 cursor-not-allowed">XL</button>
+</div>
+</div>
+<!-- Actions -->
+<div class="pt-6 space-y-4">
+<button class="w-full py-6 bg-gradient-to-br from-primary to-primary-dim text-on-primary text-xs font-bold uppercase tracking-[0.2em] rounded-md shadow-lg hover:opacity-90 transition-all duration-300 transform active:scale-[0.98]">
+                            Add to Cart
+                        </button>
+<button class="w-full py-6 bg-surface-container-high text-on-surface text-xs font-bold uppercase tracking-[0.2em] rounded-md hover:bg-surface-variant transition-all duration-300">
+                            Wishlist
+                        </button>
+</div>
+<!-- Accordion Info -->
+<div class="pt-12 space-y-8">
+<div class="group">
+<button class="w-full flex justify-between items-center py-4 border-b border-outline-variant/15 text-left">
+<span class="text-sm font-bold uppercase tracking-widest font-headline">Product Description</span>
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+</button>
+<div class="py-6 text-sm leading-relaxed text-on-surface-variant font-light">
+                                Engineered for the modern enterprise professional, the Signature Obsidian Hoodie merges architectural silhouette with unparalleled thermal regulation. Features a structured double-layer hood, hidden vertical seam pockets, and an articulated fit designed for mobility.
+                            </div>
+</div>
+<div class="group">
+<button class="w-full flex justify-between items-center py-4 border-b border-outline-variant/15 text-left">
+<span class="text-sm font-bold uppercase tracking-widest font-headline">Materials &amp; Care</span>
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+</button>
+<div class="py-6 text-sm leading-relaxed text-on-surface-variant font-light">
+                                480GSM Ultra-Heavyweight Organic Peruvian Cotton. 100% sustainably sourced. Machine wash cold, lay flat to dry. Designed in London, crafted in Portugal.
+                            </div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Editorial Section (Bento Style) -->
+<section class="max-w-[1920px] mx-auto px-12 mt-32">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="md:col-span-2 bg-surface-container-low p-16 flex flex-col justify-center">
+<h2 class="text-4xl font-extrabold font-headline tracking-tighter mb-8 max-w-md">Architectural construction meets essential comfort.</h2>
+<p class="text-lg text-on-surface-variant leading-relaxed max-w-xl mb-12">Every stitch is calculated. The Obsidian series explores the boundary between structured outerwear and base-layer softness. The heavyweight 480GSM fabric ensures a drape that never loses its form, even after seasons of wear.</p>
+<div class="flex gap-16">
+<div>
+<p class="text-2xl font-bold font-headline mb-1">480GSM</p>
+<p class="text-xs uppercase tracking-widest text-on-surface-variant font-label">Fabric Weight</p>
+</div>
+<div>
+<p class="text-2xl font-bold font-headline mb-1">100%</p>
+<p class="text-xs uppercase tracking-widest text-on-surface-variant font-label">Organic Cotton</p>
+</div>
+</div>
+</div>
+<div class="bg-surface-container h-[600px] overflow-hidden">
+<img class="w-full h-full object-cover grayscale brightness-75" data-alt="Atmospheric shot of black fabric folds with high contrast light highlighting the premium weave and charcoal tones" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCG8ECNJnf_ibH7cbdZLNOv6cWHlcEKVMz5PX_gdt__d6U8NDhVGNyJi8Fv2c1hI7o8KJko4O_pMtcvQ01dm5uGRVMJN1wvAuhjwwueB6fkEwmfVl4zpEtrp5imemJUDRt1nSyiuC2Af7cnn_XLIsxmFnW_MPljfop7ca_ZK-lq5Djb9tC__OTQ-_D732a5gi2Vj3yE8ki2YKVAmycLixJ41EtJq25GWJQJQM-3bKQSwzyZWGpXYVZ_hW8WT4CY_Y1lRo1Hhm5Nyjo"/>
+</div>
+</div>
+</section>
+<!-- Recommendations Section -->
+<section class="max-w-[1920px] mx-auto px-12 mt-40">
+<div class="flex justify-between items-end mb-12">
+<div>
+<span class="text-xs uppercase tracking-[0.2em] text-primary font-label font-bold mb-4 block">Complete the Set</span>
+<h2 class="text-4xl font-extrabold font-headline tracking-tighter">You May Also Like</h2>
+</div>
+<a class="text-xs font-bold uppercase tracking-widest border-b-2 border-primary pb-2" href="#">View All</a>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+<!-- Product 1 -->
+<div class="group">
+<div class="aspect-[3/4] bg-surface-container overflow-hidden mb-6 relative">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="Pair of dark raw denim jeans neatly folded against a cool gray background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXA7EjEC097vpd9YD6N1XIzi1Gd3Dnflbx9HpWEs6bYxGGrAIPu7uSfM2qARDsRyvyG0LGHmTOgxNsoe3RXSmpmMPacOW-B6uCBARG0tUzywVYGJirR-xx2JYZ9h9BxOGaJ7oeJqkXVnbxPxoXMe7yI_x9TK2pv2tLJE57X8Intw4xaPIxzFBOBwdw6iB6Zzk_6vbfxhA4C5cjZaPnwHYTLCiZY2EVaOr-HckbZ_KijaOcx6TdCweQHOcK8IkQBsxktCi2JmiJZXs"/>
+<div class="absolute inset-0 bg-on-background/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+</div>
+<h3 class="text-sm font-bold uppercase tracking-widest font-headline mb-2">Selvedge Tapered Denim</h3>
+<p class="text-sm text-on-surface-variant/70 font-light">$210.00</p>
+</div>
+<!-- Product 2 -->
+<div class="group">
+<div class="aspect-[3/4] bg-surface-container overflow-hidden mb-6 relative">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="Minimalist white premium t-shirt on a dark wooden hanger showing clean neckline" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzBHIqrTfbfc9BaI-pu-lrzDlAI-k0T_yvZ9Mx-4kZoQK1zhbaUwUozxgYPjxnLdRZ_9Ew0JANwrKiSIN69seeAUdbhNw6CGmpgz5usaJbHszDIZDxzxAoErbNRrtJO9U6KvdKFDDlBbiENg7PckXAhwSiD1FHqE9MNldqqrOSpOPKDvilQeVQm4oESq5TQPElLelG5zL6Nw4Nc2YvBOJ0YH_fMfhVHuc0LXi3BoxMQ-ngy_-xvog0nJd3QnM7y5K_WwuUZUb8xUI"/>
+<div class="absolute inset-0 bg-on-background/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+</div>
+<h3 class="text-sm font-bold uppercase tracking-widest font-headline mb-2">Interlock Core Tee</h3>
+<p class="text-sm text-on-surface-variant/70 font-light">$85.00</p>
+</div>
+<!-- Product 3 -->
+<div class="group">
+<div class="aspect-[3/4] bg-surface-container overflow-hidden mb-6 relative">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="Black tech-fabric shorts with minimalist design and clean lines on a model" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvbEGnKKHgabqrFBDyx9TxkKvcHkIZ23BeWaX-bfXbLdXSdbWG6vv5SWX3A26oQzlItmUfrzQ0OPrLoA9KW3CGWzglo7Ygdwn31sO0NeJuEF7yYVzRjVARTc9FjzXIKNpZupuaP1OWJzvadjkSM3k6lfhkKspTpabNUy2uF4zZhxi91DBq8ZkAZZtLmhBjQGsVnobRQKoc7k1jIJXz0n78JJahwLz7gaSo631gmGI6r3KcWSrMJAShDhaW8xN0Q6euvz5b72TvUUM"/>
+<div class="absolute inset-0 bg-on-background/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+</div>
+<h3 class="text-sm font-bold uppercase tracking-widest font-headline mb-2">Technical Lounge Short</h3>
+<p class="text-sm text-on-surface-variant/70 font-light">$145.00</p>
+</div>
+<!-- Product 4 -->
+<div class="group">
+<div class="aspect-[3/4] bg-surface-container overflow-hidden mb-6 relative">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="Designer black leather belt with silver minimalist buckle on a marble surface" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9Zv4YUSiKWxFsk_hiFstFUeWqcUL4KtJq2CjALHq7ZMofcMYg99Zyy16H0shAdmbIvmSo6be_zQYhs9WzDci3k8-kfY2gZGqLaKenEgnFoNUPOnmKXuZ7H_3Ls0SLO5MNEnn9VoS18hLISU4Fco-iI8WNqqR2d8bDVOCGgXrZxn2d-JOk4T3dR-IAO7fLQEgWC9NH2N0-AHowIRrGWOHzW9gRzHrAiGR_mthVFemhR5P9ZQI0Mj9PuWnbXUIwQlWp3Pv5Lu2dIKY"/>
+<div class="absolute inset-0 bg-on-background/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+</div>
+<h3 class="text-sm font-bold uppercase tracking-widest font-headline mb-2">Architectural Belt 01</h3>
+<p class="text-sm text-on-surface-variant/70 font-light">$120.00</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full pt-24 pb-12 bg-[#eaeff1] dark:bg-slate-950">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-16 px-12 max-w-[1920px] mx-auto">
+<div class="col-span-1 md:col-span-1">
+<div class="text-xl font-bold font-['Manrope'] mb-6 text-[#2b3437] dark:text-slate-200">ZALARIS</div>
+<p class="text-xs uppercase tracking-widest leading-loose text-[#2b3437]/60 dark:text-slate-500 max-w-[200px]">
+                    ARCHITECTURAL APPAREL FOR THE ENTERPRISE.
+                </p>
+</div>
+<div class="flex flex-col gap-4">
+<h4 class="text-[10px] font-bold uppercase tracking-[0.3em] text-on-surface-variant mb-2">Shop</h4>
+<a class="text-xs uppercase tracking-widest text-[#2b3437]/60 dark:text-slate-500 hover:text-[#545e76] transition-colors" href="#">Collections</a>
+<a class="text-xs uppercase tracking-widest text-[#2b3437]/60 dark:text-slate-500 hover:text-[#545e76] transition-colors" href="#">Archive</a>
+<a class="text-xs uppercase tracking-widest text-[#2b3437]/60 dark:text-slate-500 hover:text-[#545e76] transition-colors" href="#">Sustainability</a>
+</div>
+<div class="flex flex-col gap-4">
+<h4 class="text-[10px] font-bold uppercase tracking-[0.3em] text-on-surface-variant mb-2">Company</h4>
+<a class="text-xs uppercase tracking-widest text-[#2b3437]/60 dark:text-slate-500 hover:text-[#545e76] transition-colors" href="#">Privacy</a>
+<a class="text-xs uppercase tracking-widest text-[#2b3437]/60 dark:text-slate-500 hover:text-[#545e76] transition-colors" href="#">Terms</a>
+<a class="text-xs uppercase tracking-widest text-[#2b3437]/60 dark:text-slate-500 hover:text-[#545e76] transition-colors" href="#">Contact</a>
+</div>
+<div class="flex flex-col gap-4">
+<h4 class="text-[10px] font-bold uppercase tracking-[0.3em] text-on-surface-variant mb-2">Support</h4>
+<a class="text-xs uppercase tracking-widest text-[#2b3437]/60 dark:text-slate-500 hover:text-[#545e76] transition-colors" href="#">Shipping</a>
+<a class="text-xs uppercase tracking-widest text-[#2b3437]/60 dark:text-slate-500 hover:text-[#545e76] transition-colors" href="#">Returns</a>
+<a class="text-xs uppercase tracking-widest text-[#2b3437]/60 dark:text-slate-500 hover:text-[#545e76] transition-colors" href="#">Careers</a>
+</div>
+</div>
+<div class="max-w-[1920px] mx-auto px-12 mt-24 flex flex-col md:flex-row justify-between items-center gap-8">
+<p class="text-[10px] uppercase tracking-widest text-[#2b3437]/40 dark:text-slate-600">
+                © 2024 ZALARIS. ALL RIGHTS RESERVED.
+            </p>
+<div class="flex gap-8">
+<span class="text-[10px] font-bold text-[#545e76]">INSTAGRAM</span>
+<span class="text-[10px] font-bold text-[#545e76]">TWITTER</span>
+<span class="text-[10px] font-bold text-[#545e76]">LINKEDIN</span>
+</div>
+</div>
+</footer>
+</body></html>

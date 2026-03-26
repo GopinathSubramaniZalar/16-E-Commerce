@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ZALARIS | Admin Panel</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script>
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "primary": "#545e76", "primary-dim": "#48526a", "on-primary": "#f7f7ff",
+        "surface": "#f8f9fa", "background": "#f8f9fa", "surface-container": "#eaeff1",
+        "surface-container-low": "#f1f4f6", "surface-container-lowest": "#ffffff",
+        "surface-container-high": "#e3e9ec", "surface-container-highest": "#dbe4e7",
+        "surface-variant": "#dbe4e7", "on-background": "#2b3437", "on-surface": "#2b3437",
+        "on-surface-variant": "#586064", "outline-variant": "#abb3b7", "outline": "#737c7f",
+        "error": "#9f403d", "on-error": "#fff7f6", "error-container": "#fe8983",
+        "secondary": "#48617e", "on-secondary": "#f7f9ff",
+        "primary-container": "#d7e2ff", "tertiary": "#595e78",
+      },
+      fontFamily: { "headline": ["Manrope"], "body": ["Inter"], "label": ["Inter"] },
+      borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+    },
+  },
+}
+</script>
+<style>
+.material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; vertical-align: middle; }
+body { -webkit-font-smoothing: antialiased; }
+.admin-section { display: none; }
+.admin-section.active { display: block; }
+.sidebar-link.active { background-color: #545e76; color: #f7f7ff; }
+</style>
+</head>
+<body class="bg-background text-on-surface font-body">
+
+<!-- Login Screen -->
+<div id="login-screen" class="min-h-screen flex items-center justify-center bg-surface-container">
+<div class="w-full max-w-md">
+  <div class="bg-white p-12 rounded-xl shadow-[0_4px_40px_rgba(43,52,55,0.08)]">
+    <div class="text-center mb-12">
+      <h1 class="text-3xl font-black tracking-tighter font-headline text-on-background mb-2">ZALARIS</h1>
+      <p class="text-xs uppercase tracking-[0.3em] text-on-surface-variant font-label">Admin Portal</p>
+    </div>
+    <form id="login-form" class="space-y-8" onsubmit="return handleLogin(event)">
+      <div>
+        <label class="block text-[10px] font-bold uppercase tracking-widest text-on-surface-variant mb-2">Email</label>
+        <input id="login-email" class="w-full bg-transparent border-b-2 border-outline-variant/40 py-3 focus:border-primary focus:ring-0 transition-colors placeholder:text-outline-variant/60 font-medium" placeholder="admin@zalaris.com" type="email" value="admin@zalaris.com"/>
+      </div>
+      <div>
+        <label class="block text-[10px] font-bold uppercase tracking-widest text-on-surface-variant mb-2">Password</label>
+        <input id="login-password" class="w-full bg-transparent border-b-2 border-outline-variant/40 py-3 focus:border-primary focus:ring-0 transition-colors placeholder:text-outline-variant/60 font-medium" placeholder="Enter password" type="password" value="admin123"/>
+      </div>
+      <div id="login-error" class="hidden text-error text-xs font-bold uppercase tracking-widest"></div>
+      <button type="submit" class="w-full py-5 bg-gradient-to-br from-primary to-primary-dim text-on-primary text-xs font-bold uppercase tracking-[0.2em] rounded-md shadow-lg hover:opacity-90 transition-all duration-300 active:scale-[0.98]">
+        Sign In
+      </button>
+    </form>
+  </div>
+</div>
+</div>
+
+<!-- Admin Dashboard -->
+<div id="admin-dashboard" class="hidden min-h-screen flex">
+
+<!-- Sidebar -->
+<aside class="w-64 bg-on-background text-white flex flex-col flex-shrink-0 fixed h-full z-40">
+<div class="p-8 border-b border-white/10">
+  <h1 class="text-xl font-black tracking-tighter font-headline">ZALARIS</h1>
+  <p class="text-[10px] uppercase tracking-[0.3em] text-white/50 mt-1">Admin Panel</p>
+</div>
+<nav class="flex-1 p-4 space-y-1">
+  <button onclick="showSection('dashboard')" class="sidebar-link active w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-white/70 hover:bg-white/10 transition-colors" data-section="dashboard">
+    <span class="material-symbols-outlined text-[20px]">dashboard</span> Dashboard
+  </button>
+  <button onclick="showSection('products')" class="sidebar-link w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-white/70 hover:bg-white/10 transition-colors" data-section="products">
+    <span class="material-symbols-outlined text-[20px]">inventory_2</span> Products
+  </button>
+  <button onclick="showSection('employees')" class="sidebar-link w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-white/70 hover:bg-white/10 transition-colors" data-section="employees">
+    <span class="material-symbols-outlined text-[20px]">group</span> Employees
+  </button>
+  <button onclick="showSection('orders')" class="sidebar-link w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-white/70 hover:bg-white/10 transition-colors" data-section="orders">
+    <span class="material-symbols-outlined text-[20px]">receipt_long</span> Orders
+  </button>
+  <button onclick="showSection('settings')" class="sidebar-link w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-white/70 hover:bg-white/10 transition-colors" data-section="settings">
+    <span class="material-symbols-outlined text-[20px]">settings</span> Settings
+  </button>
+</nav>
+<div class="p-4 border-t border-white/10">
+  <button onclick="handleLogout()" class="w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-white/50 hover:text-white hover:bg-white/10 transition-colors">
+    <span class="material-symbols-outlined text-[20px]">logout</span> Sign Out
+  </button>
+</div>
+</aside>
+
+<!-- Main Content -->
+<div class="flex-1 ml-64">
+
+<!-- Top Bar -->
+<header class="sticky top-0 z-30 bg-white/80 backdrop-blur-xl shadow-[0_1px_0_rgba(43,52,55,0.06)] px-8 py-5 flex justify-between items-center">
+<div>
+  <h2 id="section-title" class="text-xl font-bold font-headline tracking-tight">Dashboard</h2>
+</div>
+<div class="flex items-center gap-4">
+  <a href="index.html" onclick="loginAsEmployee()" class="flex items-center gap-2 px-4 py-2 bg-primary text-on-primary rounded-lg text-xs font-bold tracking-widest uppercase hover:bg-primary-dim transition-colors">
+    <span class="material-symbols-outlined text-[16px]">storefront</span> View Store
+  </a>
+  <span class="text-xs text-on-surface-variant font-medium">Admin User</span>
+  <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-on-primary text-xs font-bold">A</div>
+</div>
+</header>
+
+<!-- ========== DASHBOARD SECTION ========== -->
+<div id="section-dashboard" class="admin-section active p-8 space-y-8">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+  <div class="bg-white p-6 rounded-xl shadow-[0_2px_12px_rgba(43,52,55,0.04)]">
+    <div class="flex items-center justify-between mb-4">
+      <span class="material-symbols-outlined text-primary">shopping_bag</span>
+      <span class="text-[10px] font-bold text-green-600 bg-green-50 px-2 py-1 rounded uppercase tracking-widest">+12%</span>
+    </div>
+    <p class="text-3xl font-black font-headline tracking-tighter">$48,290</p>
+    <p class="text-xs text-on-surface-variant uppercase tracking-widest mt-1">Total Revenue</p>
+  </div>
+  <div class="bg-white p-6 rounded-xl shadow-[0_2px_12px_rgba(43,52,55,0.04)]">
+    <div class="flex items-center justify-between mb-4">
+      <span class="material-symbols-outlined text-primary">receipt_long</span>
+      <span class="text-[10px] font-bold text-green-600 bg-green-50 px-2 py-1 rounded uppercase tracking-widest">+8%</span>
+    </div>
+    <p class="text-3xl font-black font-headline tracking-tighter">127</p>
+    <p class="text-xs text-on-surface-variant uppercase tracking-widest mt-1">Orders This Month</p>
+  </div>
+  <div class="bg-white p-6 rounded-xl shadow-[0_2px_12px_rgba(43,52,55,0.04)]">
+    <div class="flex items-center justify-between mb-4">
+      <span class="material-symbols-outlined text-primary">inventory_2</span>
+    </div>
+    <p class="text-3xl font-black font-headline tracking-tighter">24</p>
+    <p class="text-xs text-on-surface-variant uppercase tracking-widest mt-1">Active Products</p>
+  </div>
+  <div class="bg-white p-6 rounded-xl shadow-[0_2px_12px_rgba(43,52,55,0.04)]">
+    <div class="flex items-center justify-between mb-4">
+      <span class="material-symbols-outlined text-primary">group</span>
+    </div>
+    <p class="text-3xl font-black font-headline tracking-tighter" id="employee-count-dashboard">8</p>
+    <p class="text-xs text-on-surface-variant uppercase tracking-widest mt-1">Employees</p>
+  </div>
+</div>
+
+<!-- Recent Orders -->
+<div class="bg-white rounded-xl shadow-[0_2px_12px_rgba(43,52,55,0.04)] overflow-hidden">
+<div class="px-6 py-5 border-b border-outline-variant/10 flex justify-between items-center">
+  <h3 class="font-headline font-bold text-sm uppercase tracking-widest">Recent Orders</h3>
+</div>
+<table class="w-full">
+  <thead><tr class="text-[10px] uppercase tracking-widest text-on-surface-variant border-b border-outline-variant/10">
+    <th class="text-left px-6 py-4 font-bold">Order ID</th><th class="text-left px-6 py-4 font-bold">Customer</th><th class="text-left px-6 py-4 font-bold">Items</th><th class="text-left px-6 py-4 font-bold">Total</th><th class="text-left px-6 py-4 font-bold">Status</th>
+  </tr></thead>
+  <tbody class="text-sm">
+    <tr class="border-b border-outline-variant/5 hover:bg-surface-container-low/50 transition-colors"><td class="px-6 py-4 font-mono text-xs">#ZLR-2847</td><td class="px-6 py-4">Alexander Vance</td><td class="px-6 py-4">Structural Blazer, Architectural Knit</td><td class="px-6 py-4 font-bold">$1,260.00</td><td class="px-6 py-4"><span class="text-[10px] font-bold text-green-700 bg-green-50 px-3 py-1 rounded-full uppercase tracking-widest">Shipped</span></td></tr>
+    <tr class="border-b border-outline-variant/5 hover:bg-surface-container-low/50 transition-colors"><td class="px-6 py-4 font-mono text-xs">#ZLR-2846</td><td class="px-6 py-4">Maria Chen</td><td class="px-6 py-4">Obsidian Hoodie</td><td class="px-6 py-4 font-bold">$285.00</td><td class="px-6 py-4"><span class="text-[10px] font-bold text-amber-700 bg-amber-50 px-3 py-1 rounded-full uppercase tracking-widest">Processing</span></td></tr>
+    <tr class="border-b border-outline-variant/5 hover:bg-surface-container-low/50 transition-colors"><td class="px-6 py-4 font-mono text-xs">#ZLR-2845</td><td class="px-6 py-4">James Park</td><td class="px-6 py-4">Technical Parka, Selvedge Denim</td><td class="px-6 py-4 font-bold">$660.00</td><td class="px-6 py-4"><span class="text-[10px] font-bold text-green-700 bg-green-50 px-3 py-1 rounded-full uppercase tracking-widest">Delivered</span></td></tr>
+    <tr class="hover:bg-surface-container-low/50 transition-colors"><td class="px-6 py-4 font-mono text-xs">#ZLR-2844</td><td class="px-6 py-4">Sarah Kim</td><td class="px-6 py-4">Modular Anorak 01</td><td class="px-6 py-4 font-bold">$420.00</td><td class="px-6 py-4"><span class="text-[10px] font-bold text-primary bg-primary-container px-3 py-1 rounded-full uppercase tracking-widest">Pending</span></td></tr>
+  </tbody>
+</table>
+</div>
+</div>
+
+<!-- ========== PRODUCTS SECTION ========== -->
+<div id="section-products" class="admin-section p-8 space-y-8">
+<div class="flex justify-between items-center">
+  <h3 class="font-headline text-lg font-bold">All Products</h3>
+  <button onclick="openProductModal()" class="flex items-center gap-2 px-6 py-3 bg-primary text-on-primary rounded-md text-xs font-bold uppercase tracking-widest hover:bg-primary-dim transition-colors">
+    <span class="material-symbols-outlined text-[18px]">add</span> Add Product
+  </button>
+</div>
+
+<div class="bg-white rounded-xl shadow-[0_2px_12px_rgba(43,52,55,0.04)] overflow-hidden">
+<table class="w-full">
+  <thead><tr class="text-[10px] uppercase tracking-widest text-on-surface-variant border-b border-outline-variant/10">
+    <th class="text-left px-6 py-4 font-bold">Product</th><th class="text-left px-6 py-4 font-bold">Category</th><th class="text-left px-6 py-4 font-bold">Price</th><th class="text-left px-6 py-4 font-bold">Stock</th><th class="text-left px-6 py-4 font-bold">Status</th><th class="text-left px-6 py-4 font-bold">Actions</th>
+  </tr></thead>
+  <tbody id="products-table" class="text-sm"></tbody>
+</table>
+</div>
+</div>
+
+<!-- ========== EMPLOYEES SECTION ========== -->
+<div id="section-employees" class="admin-section p-8 space-y-8">
+<div class="flex justify-between items-center">
+  <h3 class="font-headline text-lg font-bold">Employee Management</h3>
+  <button onclick="openEmployeeModal()" class="flex items-center gap-2 px-6 py-3 bg-primary text-on-primary rounded-md text-xs font-bold uppercase tracking-widest hover:bg-primary-dim transition-colors">
+    <span class="material-symbols-outlined text-[18px]">person_add</span> Onboard Employee
+  </button>
+</div>
+
+<div class="bg-white rounded-xl shadow-[0_2px_12px_rgba(43,52,55,0.04)] overflow-hidden">
+<table class="w-full">
+  <thead><tr class="text-[10px] uppercase tracking-widest text-on-surface-variant border-b border-outline-variant/10">
+    <th class="text-left px-6 py-4 font-bold">Employee</th><th class="text-left px-6 py-4 font-bold">Email</th><th class="text-left px-6 py-4 font-bold">Role</th><th class="text-left px-6 py-4 font-bold">Discount Code</th><th class="text-left px-6 py-4 font-bold">Status</th><th class="text-left px-6 py-4 font-bold">Actions</th>
+  </tr></thead>
+  <tbody id="employees-table" class="text-sm"></tbody>
+</table>
+</div>
+</div>
+
+<!-- ========== ORDERS SECTION ========== -->
+<div id="section-orders" class="admin-section p-8 space-y-8">
+<h3 class="font-headline text-lg font-bold">Order Management</h3>
+<div class="bg-white rounded-xl shadow-[0_2px_12px_rgba(43,52,55,0.04)] overflow-hidden">
+<table class="w-full">
+  <thead><tr class="text-[10px] uppercase tracking-widest text-on-surface-variant border-b border-outline-variant/10">
+    <th class="text-left px-6 py-4 font-bold">Order ID</th><th class="text-left px-6 py-4 font-bold">Customer</th><th class="text-left px-6 py-4 font-bold">Date</th><th class="text-left px-6 py-4 font-bold">Items</th><th class="text-left px-6 py-4 font-bold">Total</th><th class="text-left px-6 py-4 font-bold">Status</th>
+  </tr></thead>
+  <tbody class="text-sm">
+    <tr class="border-b border-outline-variant/5"><td class="px-6 py-4 font-mono text-xs">#ZLR-2847</td><td class="px-6 py-4">Alexander Vance</td><td class="px-6 py-4 text-on-surface-variant">Mar 25, 2026</td><td class="px-6 py-4">Structural Blazer, Architectural Knit</td><td class="px-6 py-4 font-bold">$1,260.00</td><td class="px-6 py-4"><span class="text-[10px] font-bold text-green-700 bg-green-50 px-3 py-1 rounded-full uppercase tracking-widest">Shipped</span></td></tr>
+    <tr class="border-b border-outline-variant/5"><td class="px-6 py-4 font-mono text-xs">#ZLR-2846</td><td class="px-6 py-4">Maria Chen</td><td class="px-6 py-4 text-on-surface-variant">Mar 25, 2026</td><td class="px-6 py-4">Obsidian Hoodie</td><td class="px-6 py-4 font-bold">$285.00</td><td class="px-6 py-4"><span class="text-[10px] font-bold text-amber-700 bg-amber-50 px-3 py-1 rounded-full uppercase tracking-widest">Processing</span></td></tr>
+    <tr class="border-b border-outline-variant/5"><td class="px-6 py-4 font-mono text-xs">#ZLR-2845</td><td class="px-6 py-4">James Park</td><td class="px-6 py-4 text-on-surface-variant">Mar 24, 2026</td><td class="px-6 py-4">Technical Parka, Selvedge Denim</td><td class="px-6 py-4 font-bold">$660.00</td><td class="px-6 py-4"><span class="text-[10px] font-bold text-green-700 bg-green-50 px-3 py-1 rounded-full uppercase tracking-widest">Delivered</span></td></tr>
+    <tr class="border-b border-outline-variant/5"><td class="px-6 py-4 font-mono text-xs">#ZLR-2844</td><td class="px-6 py-4">Sarah Kim</td><td class="px-6 py-4 text-on-surface-variant">Mar 24, 2026</td><td class="px-6 py-4">Modular Anorak 01</td><td class="px-6 py-4 font-bold">$420.00</td><td class="px-6 py-4"><span class="text-[10px] font-bold text-primary bg-primary-container px-3 py-1 rounded-full uppercase tracking-widest">Pending</span></td></tr>
+    <tr class="border-b border-outline-variant/5"><td class="px-6 py-4 font-mono text-xs">#ZLR-2843</td><td class="px-6 py-4">David Miller</td><td class="px-6 py-4 text-on-surface-variant">Mar 23, 2026</td><td class="px-6 py-4">Heavyweight Tee x2, Raw Selvedge Denim</td><td class="px-6 py-4 font-bold">$380.00</td><td class="px-6 py-4"><span class="text-[10px] font-bold text-green-700 bg-green-50 px-3 py-1 rounded-full uppercase tracking-widest">Delivered</span></td></tr>
+  </tbody>
+</table>
+</div>
+</div>
+
+<!-- ========== SETTINGS SECTION ========== -->
+<div id="section-settings" class="admin-section p-8 space-y-8">
+<h3 class="font-headline text-lg font-bold">Store Settings</h3>
+<div class="max-w-2xl space-y-8">
+  <div class="bg-white rounded-xl shadow-[0_2px_12px_rgba(43,52,55,0.04)] p-8 space-y-6">
+    <h4 class="text-sm font-bold uppercase tracking-widest font-headline">General</h4>
+    <div><label class="block text-[10px] font-bold uppercase tracking-widest text-on-surface-variant mb-2">Store Name</label><input class="w-full bg-transparent border-b-2 border-outline-variant/40 py-2 focus:border-primary focus:ring-0 transition-colors font-medium" value="ZALARIS" type="text"/></div>
+    <div><label class="block text-[10px] font-bold uppercase tracking-widest text-on-surface-variant mb-2">Tagline</label><input class="w-full bg-transparent border-b-2 border-outline-variant/40 py-2 focus:border-primary focus:ring-0 transition-colors font-medium" value="Architectural Apparel for the Enterprise" type="text"/></div>
+    <div><label class="block text-[10px] font-bold uppercase tracking-widest text-on-surface-variant mb-2">Currency</label><input class="w-full bg-transparent border-b-2 border-outline-variant/40 py-2 focus:border-primary focus:ring-0 transition-colors font-medium" value="USD" type="text"/></div>
+  </div>
+  <div class="bg-white rounded-xl shadow-[0_2px_12px_rgba(43,52,55,0.04)] p-8 space-y-6">
+    <h4 class="text-sm font-bold uppercase tracking-widest font-headline">Employee Discount</h4>
+    <div><label class="block text-[10px] font-bold uppercase tracking-widest text-on-surface-variant mb-2">Default Discount %</label><input class="w-full bg-transparent border-b-2 border-outline-variant/40 py-2 focus:border-primary focus:ring-0 transition-colors font-medium" value="15" type="number"/></div>
+    <div><label class="block text-[10px] font-bold uppercase tracking-widest text-on-surface-variant mb-2">Code Prefix</label><input class="w-full bg-transparent border-b-2 border-outline-variant/40 py-2 focus:border-primary focus:ring-0 transition-colors font-medium" value="EMP-ZLR" type="text"/></div>
+  </div>
+  <button class="px-8 py-4 bg-primary text-on-primary rounded-md text-xs font-bold uppercase tracking-widest hover:bg-primary-dim transition-colors">Save Settings</button>
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- ========== MODALS ========== -->
+
+<!-- Product Modal -->
+<div id="product-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm">
+<div class="bg-white rounded-xl shadow-2xl w-full max-w-lg mx-4 max-h-[90vh] overflow-y-auto">
+  <div class="p-8 border-b border-outline-variant/10 flex justify-between items-center">
+    <h3 class="font-headline font-bold text-lg" id="product-modal-title">Add New Product</h3>
+    <button onclick="closeProductModal()" class="material-symbols-outlined text-on-surface-variant hover:text-on-background transition-colors">close</button>
+  </div>
+  <form id="product-form" class="p-8 space-y-6" onsubmit="return saveProduct(event)">
+    <input type="hidden" id="product-edit-index" value="-1"/>
+    <div><label class="block text-[10px] font-bold uppercase tracking-widest text-on-surface-variant mb-2">Product Name</label><input id="product-name" class="w-full bg-transparent border-b-2 border-outline-variant/40 py-2 focus:border-primary focus:ring-0 transition-colors font-medium" placeholder="e.g. Signature Obsidian Hoodie" type="text" required/></div>
+    <div class="grid grid-cols-2 gap-6">
+      <div><label class="block text-[10px] font-bold uppercase tracking-widest text-on-surface-variant mb-2">Category</label>
+        <select id="product-category" class="w-full bg-transparent border-b-2 border-outline-variant/40 py-2 focus:border-primary focus:ring-0 transition-colors font-medium">
+          <option>Hoodies & Jackets</option><option>Tops & Tees</option><option>Bottoms</option><option>Accessories</option><option>Outerwear</option>
+        </select>
+      </div>
+      <div><label class="block text-[10px] font-bold uppercase tracking-widest text-on-surface-variant mb-2">Price ($)</label><input id="product-price" class="w-full bg-transparent border-b-2 border-outline-variant/40 py-2 focus:border-primary focus:ring-0 transition-colors font-medium" placeholder="285.00" type="number" step="0.01" required/></div>
+    </div>
+    <div class="grid grid-cols-2 gap-6">
+      <div><label class="block text-[10px] font-bold uppercase tracking-widest text-on-surface-variant mb-2">Stock Quantity</label><input id="product-stock" class="w-full bg-transparent border-b-2 border-outline-variant/40 py-2 focus:border-primary focus:ring-0 transition-colors font-medium" placeholder="50" type="number" required/></div>
+      <div><label class="block text-[10px] font-bold uppercase tracking-widest text-on-surface-variant mb-2">Series</label><input id="product-series" class="w-full bg-transparent border-b-2 border-outline-variant/40 py-2 focus:border-primary focus:ring-0 transition-colors font-medium" placeholder="Core Collection" type="text"/></div>
+    </div>
+    <div><label class="block text-[10px] font-bold uppercase tracking-widest text-on-surface-variant mb-2">Description</label><textarea id="product-desc" class="w-full bg-transparent border-b-2 border-outline-variant/40 py-2 focus:border-primary focus:ring-0 transition-colors font-medium resize-none" rows="3" placeholder="Product description..."></textarea></div>
+    <div><label class="block text-[10px] font-bold uppercase tracking-widest text-on-surface-variant mb-2">Image URL</label><input id="product-image" class="w-full bg-transparent border-b-2 border-outline-variant/40 py-2 focus:border-primary focus:ring-0 transition-colors font-medium" placeholder="images/products/product-name.jpg" type="text"/></div>
+    <div class="flex gap-4 pt-4">
+      <button type="submit" class="flex-1 py-4 bg-primary text-on-primary rounded-md text-xs font-bold uppercase tracking-widest hover:bg-primary-dim transition-colors">Save Product</button>
+      <button type="button" onclick="closeProductModal()" class="px-8 py-4 bg-surface-container-high text-on-surface rounded-md text-xs font-bold uppercase tracking-widest hover:bg-surface-variant transition-colors">Cancel</button>
+    </div>
+  </form>
+</div>
+</div>
+
+<!-- Employee Modal -->
+<div id="employee-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm">
+<div class="bg-white rounded-xl shadow-2xl w-full max-w-lg mx-4">
+  <div class="p-8 border-b border-outline-variant/10 flex justify-between items-center">
+    <h3 class="font-headline font-bold text-lg" id="employee-modal-title">Onboard New Employee</h3>
+    <button onclick="closeEmployeeModal()" class="material-symbols-outlined text-on-surface-variant hover:text-on-background transition-colors">close</button>
+  </div>
+  <form id="employee-form" class="p-8 space-y-6" onsubmit="return saveEmployee(event)">
+    <input type="hidden" id="employee-edit-index" value="-1"/>
+    <div><label class="block text-[10px] font-bold uppercase tracking-widest text-on-surface-variant mb-2">Full Name</label><input id="employee-name" class="w-full bg-transparent border-b-2 border-outline-variant/40 py-2 focus:border-primary focus:ring-0 transition-colors font-medium" placeholder="e.g. Alexander Vance" type="text" required/></div>
+    <div><label class="block text-[10px] font-bold uppercase tracking-widest text-on-surface-variant mb-2">Email Address</label><input id="employee-email" class="w-full bg-transparent border-b-2 border-outline-variant/40 py-2 focus:border-primary focus:ring-0 transition-colors font-medium" placeholder="alex@zalaris.com" type="email" required/></div>
+    <div><label class="block text-[10px] font-bold uppercase tracking-widest text-on-surface-variant mb-2">Role</label>
+      <select id="employee-role" class="w-full bg-transparent border-b-2 border-outline-variant/40 py-2 focus:border-primary focus:ring-0 transition-colors font-medium">
+        <option>Store Associate</option><option>Floor Manager</option><option>Regional Manager</option><option>Warehouse Staff</option><option>Designer</option><option>Marketing</option>
+      </select>
+    </div>
+    <div><label class="block text-[10px] font-bold uppercase tracking-widest text-on-surface-variant mb-2">Department</label><input id="employee-dept" class="w-full bg-transparent border-b-2 border-outline-variant/40 py-2 focus:border-primary focus:ring-0 transition-colors font-medium" placeholder="e.g. Retail Operations" type="text"/></div>
+    <div class="flex gap-4 pt-4">
+      <button type="submit" class="flex-1 py-4 bg-primary text-on-primary rounded-md text-xs font-bold uppercase tracking-widest hover:bg-primary-dim transition-colors">Save Employee</button>
+      <button type="button" onclick="closeEmployeeModal()" class="px-8 py-4 bg-surface-container-high text-on-surface rounded-md text-xs font-bold uppercase tracking-widest hover:bg-surface-variant transition-colors">Cancel</button>
+    </div>
+  </form>
+</div>
+</div>
+
+<!-- ========== JAVASCRIPT ========== -->
+<script>
+// ---- DATA STORE (localStorage-backed) ----
+const DEFAULT_PRODUCTS = [
+  { name: "Signature Obsidian Hoodie", category: "Hoodies & Jackets", price: 285, stock: 42, series: "Core Collection", status: "Active", image: "images/products/obsidian-hoodie-main.jpg" },
+  { name: "Structural Blazer", category: "Tops & Tees", price: 340, stock: 18, series: "Essential", status: "Active", image: "images/products/structural-blazer.jpg" },
+  { name: "Heavyweight Tee", category: "Tops & Tees", price: 85, stock: 95, series: "Essential", status: "Active", image: "images/products/heavyweight-tee.jpg" },
+  { name: "Raw Selvedge Denim", category: "Bottoms", price: 210, stock: 33, series: "Core Collection", status: "Active", image: "images/products/raw-selvedge-denim.jpg" },
+  { name: "Technical Parka", category: "Outerwear", price: 450, stock: 12, series: "Outerwear Lab", status: "Active", image: "images/products/technical-parka.jpg" },
+  { name: "Modular Anorak 01", category: "Hoodies & Jackets", price: 420, stock: 24, series: "Tech-Shell Series", status: "Active", image: "images/products/modular-anorak.jpg" },
+  { name: "Hybrid Tech Bomber", category: "Hoodies & Jackets", price: 580, stock: 8, series: "Essential Archive", status: "Active", image: "images/products/hybrid-tech-bomber.jpg" },
+  { name: "Architectural Hoodie", category: "Hoodies & Jackets", price: 290, stock: 56, series: "Structural Basics", status: "Active", image: "images/products/architectural-hoodie.jpg" },
+  { name: "Longline Utility Parka", category: "Outerwear", price: 745, stock: 6, series: "Outerwear Lab", status: "Low Stock", image: "images/products/longline-utility-parka.jpg" },
+  { name: "Field Jacket v2", category: "Hoodies & Jackets", price: 520, stock: 15, series: "Tech-Shell Series", status: "Active", image: "images/products/field-jacket.jpg" },
+  { name: "Over-Structured Hoodie", category: "Hoodies & Jackets", price: 310, stock: 38, series: "Structural Basics", status: "Active", image: "images/products/over-structured-hoodie.jpg" },
+  { name: "Selvedge Tapered Denim", category: "Bottoms", price: 210, stock: 27, series: "Core Collection", status: "Active", image: "images/products/selvedge-tapered-denim.jpg" },
+  { name: "Interlock Core Tee", category: "Tops & Tees", price: 85, stock: 120, series: "Essential", status: "Active", image: "images/products/interlock-core-tee.jpg" },
+  { name: "Technical Lounge Short", category: "Bottoms", price: 145, stock: 45, series: "Core Collection", status: "Active", image: "images/products/technical-lounge-short.jpg" },
+  { name: "Architectural Belt 01", category: "Accessories", price: 120, stock: 60, series: "Core Collection", status: "Active", image: "images/products/architectural-belt.jpg" },
+];
+
+const DEFAULT_EMPLOYEES = [
+  { name: "Alexander Vance", email: "alex@zalaris.com", role: "Regional Manager", dept: "Retail Operations", code: "EMP-ZLR-0001", status: "Active" },
+  { name: "Maria Chen", email: "maria.chen@zalaris.com", role: "Store Associate", dept: "Flagship Store", code: "EMP-ZLR-0002", status: "Active" },
+  { name: "James Park", email: "j.park@zalaris.com", role: "Designer", dept: "Creative Studio", code: "EMP-ZLR-0003", status: "Active" },
+  { name: "Sarah Kim", email: "s.kim@zalaris.com", role: "Floor Manager", dept: "Flagship Store", code: "EMP-ZLR-0004", status: "Active" },
+  { name: "David Miller", email: "d.miller@zalaris.com", role: "Warehouse Staff", dept: "Logistics", code: "EMP-ZLR-0005", status: "Active" },
+  { name: "Emma Wilson", email: "e.wilson@zalaris.com", role: "Marketing", dept: "Brand", code: "EMP-ZLR-0006", status: "Active" },
+  { name: "Liam Torres", email: "l.torres@zalaris.com", role: "Store Associate", dept: "Pop-up Store", code: "EMP-ZLR-0007", status: "On Leave" },
+  { name: "Sophia Andersson", email: "s.andersson@zalaris.com", role: "Regional Manager", dept: "Nordic Region", code: "EMP-ZLR-0008", status: "Active" },
+];
+
+function loadData(key, defaults) {
+  const stored = localStorage.getItem('zalaris_' + key);
+  return stored ? JSON.parse(stored) : [...defaults];
+}
+function saveData(key, data) { localStorage.setItem('zalaris_' + key, JSON.stringify(data)); }
+
+let products = loadData('products', DEFAULT_PRODUCTS);
+let employees = loadData('employees', DEFAULT_EMPLOYEES);
+
+// ---- LOGIN ----
+function handleLogin(e) {
+  e.preventDefault();
+  const email = document.getElementById('login-email').value;
+  const pass = document.getElementById('login-password').value;
+  if (email === 'admin@zalaris.com' && pass === 'admin123') {
+    document.getElementById('login-screen').classList.add('hidden');
+    document.getElementById('admin-dashboard').classList.remove('hidden');
+    sessionStorage.setItem('zalaris_logged_in', 'true');
+    renderAll();
+  } else {
+    const err = document.getElementById('login-error');
+    err.textContent = 'Invalid credentials. Try admin@zalaris.com / admin123';
+    err.classList.remove('hidden');
+  }
+  return false;
+}
+
+function handleLogout() {
+  sessionStorage.removeItem('zalaris_logged_in');
+  document.getElementById('admin-dashboard').classList.add('hidden');
+  document.getElementById('login-screen').classList.remove('hidden');
+}
+
+// Auto-login if session exists
+if (sessionStorage.getItem('zalaris_logged_in') === 'true') {
+  document.getElementById('login-screen').classList.add('hidden');
+  document.getElementById('admin-dashboard').classList.remove('hidden');
+}
+
+// ---- VIEW STORE AS EMPLOYEE ----
+function loginAsEmployee() {
+  sessionStorage.setItem('zalaris_employee_logged_in', 'true');
+  sessionStorage.setItem('zalaris_employee_name', 'Admin User');
+  sessionStorage.setItem('zalaris_employee_code', 'ADMIN');
+}
+
+// ---- NAVIGATION ----
+function showSection(name) {
+  document.querySelectorAll('.admin-section').forEach(el => el.classList.remove('active'));
+  document.getElementById('section-' + name).classList.add('active');
+  document.querySelectorAll('.sidebar-link').forEach(el => {
+    el.classList.remove('active');
+    if (el.dataset.section === name) el.classList.add('active');
+  });
+  const titles = { dashboard: 'Dashboard', products: 'Product Management', employees: 'Employee Management', orders: 'Orders', settings: 'Store Settings' };
+  document.getElementById('section-title').textContent = titles[name] || name;
+}
+
+// ---- RENDER ----
+function renderProducts() {
+  const tbody = document.getElementById('products-table');
+  tbody.innerHTML = products.map((p, i) => `
+    <tr class="border-b border-outline-variant/5 hover:bg-surface-container-low/50 transition-colors">
+      <td class="px-6 py-4"><div class="flex items-center gap-3"><div class="w-10 h-10 bg-surface-container rounded overflow-hidden flex-shrink-0"><img class="w-full h-full object-cover" src="${p.image}" onerror="this.style.display='none'"/></div><div><p class="font-bold">${p.name}</p><p class="text-[10px] text-on-surface-variant uppercase tracking-widest">${p.series || ''}</p></div></div></td>
+      <td class="px-6 py-4 text-on-surface-variant">${p.category}</td>
+      <td class="px-6 py-4 font-bold">$${Number(p.price).toFixed(2)}</td>
+      <td class="px-6 py-4">${p.stock}</td>
+      <td class="px-6 py-4"><span class="text-[10px] font-bold ${p.stock <= 10 ? 'text-amber-700 bg-amber-50' : 'text-green-700 bg-green-50'} px-3 py-1 rounded-full uppercase tracking-widest">${p.stock <= 10 ? 'Low Stock' : 'Active'}</span></td>
+      <td class="px-6 py-4"><div class="flex gap-2"><button onclick="editProduct(${i})" class="text-primary hover:text-primary-dim transition-colors"><span class="material-symbols-outlined text-[18px]">edit</span></button><button onclick="deleteProduct(${i})" class="text-error hover:opacity-70 transition-opacity"><span class="material-symbols-outlined text-[18px]">delete</span></button></div></td>
+    </tr>
+  `).join('');
+}
+
+function renderEmployees() {
+  const tbody = document.getElementById('employees-table');
+  tbody.innerHTML = employees.map((e, i) => `
+    <tr class="border-b border-outline-variant/5 hover:bg-surface-container-low/50 transition-colors">
+      <td class="px-6 py-4"><div class="flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary text-xs font-bold">${e.name.split(' ').map(n => n[0]).join('')}</div><div><p class="font-bold">${e.name}</p><p class="text-[10px] text-on-surface-variant uppercase tracking-widest">${e.dept || ''}</p></div></div></td>
+      <td class="px-6 py-4 text-on-surface-variant">${e.email}</td>
+      <td class="px-6 py-4">${e.role}</td>
+      <td class="px-6 py-4 font-mono text-xs">${e.code}</td>
+      <td class="px-6 py-4"><span class="text-[10px] font-bold ${e.status === 'Active' ? 'text-green-700 bg-green-50' : 'text-amber-700 bg-amber-50'} px-3 py-1 rounded-full uppercase tracking-widest">${e.status}</span></td>
+      <td class="px-6 py-4"><div class="flex gap-2"><button onclick="editEmployee(${i})" class="text-primary hover:text-primary-dim transition-colors"><span class="material-symbols-outlined text-[18px]">edit</span></button><button onclick="deleteEmployee(${i})" class="text-error hover:opacity-70 transition-opacity"><span class="material-symbols-outlined text-[18px]">delete</span></button></div></td>
+    </tr>
+  `).join('');
+  const countEl = document.getElementById('employee-count-dashboard');
+  if (countEl) countEl.textContent = employees.length;
+}
+
+function renderAll() { renderProducts(); renderEmployees(); }
+
+// ---- PRODUCT CRUD ----
+function openProductModal(index) {
+  document.getElementById('product-modal').classList.remove('hidden');
+  if (index !== undefined) {
+    const p = products[index];
+    document.getElementById('product-modal-title').textContent = 'Edit Product';
+    document.getElementById('product-edit-index').value = index;
+    document.getElementById('product-name').value = p.name;
+    document.getElementById('product-category').value = p.category;
+    document.getElementById('product-price').value = p.price;
+    document.getElementById('product-stock').value = p.stock;
+    document.getElementById('product-series').value = p.series || '';
+    document.getElementById('product-desc').value = p.desc || '';
+    document.getElementById('product-image').value = p.image || '';
+  } else {
+    document.getElementById('product-modal-title').textContent = 'Add New Product';
+    document.getElementById('product-edit-index').value = -1;
+    document.getElementById('product-form').reset();
+  }
+}
+function closeProductModal() { document.getElementById('product-modal').classList.add('hidden'); }
+
+function saveProduct(e) {
+  e.preventDefault();
+  const data = {
+    name: document.getElementById('product-name').value,
+    category: document.getElementById('product-category').value,
+    price: parseFloat(document.getElementById('product-price').value),
+    stock: parseInt(document.getElementById('product-stock').value),
+    series: document.getElementById('product-series').value,
+    desc: document.getElementById('product-desc').value,
+    image: document.getElementById('product-image').value,
+    status: parseInt(document.getElementById('product-stock').value) <= 10 ? 'Low Stock' : 'Active'
+  };
+  const idx = parseInt(document.getElementById('product-edit-index').value);
+  if (idx >= 0) { products[idx] = data; } else { products.push(data); }
+  saveData('products', products);
+  renderProducts();
+  closeProductModal();
+  return false;
+}
+
+function editProduct(i) { openProductModal(i); }
+function deleteProduct(i) {
+  if (confirm('Remove "' + products[i].name + '" from catalog?')) {
+    products.splice(i, 1);
+    saveData('products', products);
+    renderProducts();
+  }
+}
+
+// ---- EMPLOYEE CRUD ----
+function openEmployeeModal(index) {
+  document.getElementById('employee-modal').classList.remove('hidden');
+  if (index !== undefined) {
+    const e = employees[index];
+    document.getElementById('employee-modal-title').textContent = 'Edit Employee';
+    document.getElementById('employee-edit-index').value = index;
+    document.getElementById('employee-name').value = e.name;
+    document.getElementById('employee-email').value = e.email;
+    document.getElementById('employee-role').value = e.role;
+    document.getElementById('employee-dept').value = e.dept || '';
+  } else {
+    document.getElementById('employee-modal-title').textContent = 'Onboard New Employee';
+    document.getElementById('employee-edit-index').value = -1;
+    document.getElementById('employee-form').reset();
+  }
+}
+function closeEmployeeModal() { document.getElementById('employee-modal').classList.add('hidden'); }
+
+function saveEmployee(e) {
+  e.preventDefault();
+  const idx = parseInt(document.getElementById('employee-edit-index').value);
+  const data = {
+    name: document.getElementById('employee-name').value,
+    email: document.getElementById('employee-email').value,
+    role: document.getElementById('employee-role').value,
+    dept: document.getElementById('employee-dept').value,
+    code: idx >= 0 ? employees[idx].code : 'EMP-ZLR-' + String(employees.length + 1).padStart(4, '0'),
+    status: idx >= 0 ? employees[idx].status : 'Active'
+  };
+  if (idx >= 0) { employees[idx] = data; } else { employees.push(data); }
+  saveData('employees', employees);
+  renderEmployees();
+  closeEmployeeModal();
+  return false;
+}
+
+function editEmployee(i) { openEmployeeModal(i); }
+function deleteEmployee(i) {
+  if (confirm('Remove employee "' + employees[i].name + '"?')) {
+    employees.splice(i, 1);
+    saveData('employees', employees);
+    renderEmployees();
+  }
+}
+
+// Init
+document.addEventListener('DOMContentLoaded', renderAll);
+</script>
+
+</body>
+</html>

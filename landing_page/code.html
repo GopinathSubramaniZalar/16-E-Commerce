@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;400;500;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-tertiary-fixed-variant": "#545873",
+              "inverse-on-surface": "#9b9d9e",
+              "tertiary-container": "#dadefe",
+              "on-tertiary": "#faf8ff",
+              "on-surface-variant": "#586064",
+              "tertiary-fixed": "#dadefe",
+              "secondary": "#48617e",
+              "on-error-container": "#752121",
+              "surface-dim": "#d1dce0",
+              "tertiary": "#595e78",
+              "primary": "#545e76",
+              "on-primary-fixed-variant": "#515c73",
+              "secondary-fixed": "#d1e4ff",
+              "surface-bright": "#f8f9fa",
+              "error-dim": "#4e0309",
+              "on-error": "#fff7f6",
+              "surface-container-low": "#f1f4f6",
+              "secondary-container": "#d1e4ff",
+              "surface": "#f8f9fa",
+              "background": "#f8f9fa",
+              "error": "#9f403d",
+              "on-secondary-fixed": "#27415d",
+              "tertiary-dim": "#4d526c",
+              "outline-variant": "#abb3b7",
+              "primary-fixed-dim": "#c9d4f0",
+              "on-tertiary-fixed": "#383c55",
+              "surface-container": "#eaeff1",
+              "inverse-surface": "#0c0f10",
+              "surface-container-lowest": "#ffffff",
+              "on-background": "#2b3437",
+              "on-tertiary-container": "#4a4f69",
+              "tertiary-fixed-dim": "#ccd0ef",
+              "on-secondary": "#f7f9ff",
+              "on-secondary-fixed-variant": "#445d7b",
+              "primary-container": "#d7e2ff",
+              "primary-dim": "#48526a",
+              "surface-variant": "#dbe4e7",
+              "surface-tint": "#545e76",
+              "secondary-fixed-dim": "#bdd7f9",
+              "primary-fixed": "#d7e2ff",
+              "on-surface": "#2b3437",
+              "surface-container-high": "#e3e9ec",
+              "secondary-dim": "#3c5572",
+              "surface-container-highest": "#dbe4e7",
+              "on-primary-fixed": "#353f56",
+              "error-container": "#fe8983",
+              "outline": "#737c7f",
+              "on-secondary-container": "#3a5470",
+              "on-primary": "#f7f7ff",
+              "on-primary-container": "#475269",
+              "inverse-primary": "#d7e2ff"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .tonal-shift-surface-container-low {
+            background-color: rgba(241, 244, 246, 0.8);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary-container">
+<!-- Top Navigation Shell -->
+<nav class="fixed top-0 w-full z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl shadow-[0_20px_40px_rgba(43,52,55,0.06)]">
+<div class="flex justify-between items-center px-12 py-6 w-full max-w-[1920px] mx-auto">
+<div class="flex items-center gap-12">
+<span class="text-2xl font-black tracking-tighter text-[#2b3437] dark:text-white font-['Manrope']">ZALARIS</span>
+<div class="hidden md:flex gap-8 items-center">
+<a class="font-['Manrope'] tracking-tight font-medium text-[#545e76]/70 dark:text-slate-400 hover:text-[#2b3437] hover:opacity-70 transition-all duration-300 ease-out" href="#">Collections</a>
+<a class="font-['Manrope'] tracking-tight font-medium text-[#2b3437] dark:text-white border-b-2 border-[#545e76] pb-1" href="#">New Arrivals</a>
+<a class="font-['Manrope'] tracking-tight font-medium text-[#545e76]/70 dark:text-slate-400 hover:text-[#2b3437] hover:opacity-70 transition-all duration-300 ease-out" href="#">Archive</a>
+<a class="font-['Manrope'] tracking-tight font-medium text-[#545e76]/70 dark:text-slate-400 hover:text-[#2b3437] hover:opacity-70 transition-all duration-300 ease-out" href="#">Sustainability</a>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<a class="hidden md:flex items-center gap-2 px-4 py-2 bg-surface-container-high rounded-lg text-xs font-bold tracking-widest uppercase hover:bg-surface-variant transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">badge</span>
+                    Employee Login
+                </a>
+<div class="flex gap-4">
+<button class="scale-95 active:scale-100 transition-transform"><span class="material-symbols-outlined text-[#545e76]">person</span></button>
+<button class="scale-95 active:scale-100 transition-transform"><span class="material-symbols-outlined text-[#545e76]">shopping_bag</span></button>
+</div>
+</div>
+</div>
+</nav>
+<main class="pt-[88px]">
+<!-- Hero Section: High-Impact Lifestyle -->
+<section class="relative h-[921px] w-full overflow-hidden flex items-center">
+<div class="absolute inset-0 z-0">
+<img alt="Premium Zalaris Hoodie" class="w-full h-full object-cover" data-alt="Cinematic shot of a high-quality heavyweight dark charcoal hoodie with textured fabric, soft directional morning light, editorial minimalist fashion photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfnOD7U7oKQJerZJ14NeQf8Qbi6f-6T-y-S1eem_P3FXGja-Kqg_gFfij74A7Ivrg3_4sXJbGIjhHLBWHzR4SH_LzJ2Rf4vYPJM6Dg4U5EDjCD_m-NrH8eMwEBuOqGCY92KEXevTpIn2svSoXihOMHi-kDvXo1WaxEMtnLhej6tWsv8kzWt09BHAKGfzkpCNv1ZGMXkJwNXNVpgMWiGer5-Vy9wzJ_PDhMhhZN3rp2diBalvQZHJBLh_jdoFlAROhal7xG13_n82o"/>
+<div class="absolute inset-0 bg-gradient-to-r from-on-background/40 to-transparent"></div>
+</div>
+<div class="relative z-10 px-12 max-w-[1920px] mx-auto w-full">
+<div class="max-w-2xl">
+<span class="font-label text-xs uppercase tracking-[0.3em] text-surface mb-4 block">New Season Drop</span>
+<h1 class="font-headline text-6xl md:text-8xl font-extrabold text-white tracking-tighter leading-[0.9] mb-8">
+                        ARCHITECTURAL<br/>SOFTNESS.
+                    </h1>
+<p class="font-body text-surface-variant text-lg max-w-md mb-12 leading-relaxed">
+                        Engineered for the modern enterprise. The Zalaris Core Hoodie combines structured geometry with unparalleled textile comfort.
+                    </p>
+<div class="flex gap-6">
+<button class="bg-primary hover:bg-primary-dim text-on-primary px-10 py-5 rounded-md font-label uppercase tracking-widest text-sm transition-all duration-300 shadow-xl">
+                            Shop Now
+                        </button>
+<button class="backdrop-blur-md bg-white/10 border border-white/20 hover:bg-white/20 text-white px-10 py-5 rounded-md font-label uppercase tracking-widest text-sm transition-all duration-300">
+                            The Collection
+                        </button>
+</div>
+</div>
+</div>
+</section>
+<!-- New Arrivals: Asymmetric Product Showcase -->
+<section class="py-24 px-12 bg-surface max-w-[1920px] mx-auto">
+<div class="flex justify-between items-end mb-16">
+<div>
+<span class="font-label text-xs uppercase tracking-widest text-primary mb-2 block">Curation 01</span>
+<h2 class="font-headline text-4xl font-bold tracking-tight text-on-background">New Arrivals</h2>
+</div>
+<a class="font-label text-xs uppercase tracking-widest border-b border-primary pb-1 hover:text-primary transition-colors" href="#">View All Items</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+<!-- Product Card 1 -->
+<div class="group cursor-pointer">
+<div class="aspect-[3/4] overflow-hidden bg-surface-container mb-6 relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="Minimalist beige structured blazer hanging on a thin metal rail against a clean white architectural background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCIDzpTJP9MQla3kjXkqQZMlr9EmH7_SzQ8a1Q54_lfWyhMnRfo8Xe6kUdmrwtM9gYTqAnfwSshvmAFQa6V35wtp1JhIEMbeYvyOQg3ziNz258urxE1YtEPcOIFHsl3kyKNLkVp9oCvnYpBusvj2BmzQ_GiDIzAUfoju1ItAPvlRx1nYMcTzrSlPUhpuZAf4ewHjnswoLJNKq2R3zAyBmF3Z-KutxJNB0tJl7kafTJHFrQzK8yinZp4rtAJxEQtQfhLsNKDaFlb4TE"/>
+<div class="absolute top-4 left-4 bg-white px-3 py-1 text-[10px] font-bold tracking-widest uppercase">Essential</div>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-headline font-semibold text-lg">Structural Blazer</h3>
+<p class="text-on-surface-variant text-sm font-body">Sandstone / Wool Blend</p>
+</div>
+<span class="font-label text-sm text-primary">$340</span>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="group cursor-pointer translate-y-12">
+<div class="aspect-[3/4] overflow-hidden bg-surface-container mb-6 relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="Close up of black high-quality t-shirt fabric texture under studio lighting, focus on the collar and stitching." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFXp62YkoR0bEqMSTau6KmSE_Ezo3HhEjQexAZuGS3lUA7JiBLnSJup_Zs7Wtn1Odyp6kl6kSWjGLlOmYXR9PG6GeHP_i0KsfA3eqHMWhkxwcIvxkUjdTgo1XRDolJvSCpPZ0ZptEwaGQCXKva9rANVFeOrK2b5uNE3eSRFXp50keB337FFO4BroHwZpukgzUGhC9ZZv4L24Bzprctmjl26qgNmjk17Yiv_3YfVXjSUSBDfiyXm1f_e4XMFNpZfRWESvJt62J_mIA"/>
+<div class="absolute top-4 left-4 bg-primary text-on-primary px-3 py-1 text-[10px] font-bold tracking-widest uppercase">Limited</div>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-headline font-semibold text-lg">Heavyweight Tee</h3>
+<p class="text-on-surface-variant text-sm font-body">Deep Charcoal / 300GSM</p>
+</div>
+<span class="font-label text-sm text-primary">$85</span>
+</div>
+</div>
+<!-- Product Card 3 -->
+<div class="group cursor-pointer">
+<div class="aspect-[3/4] overflow-hidden bg-surface-container mb-6">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="Straight leg raw denim jeans folded neatly on a solid oak table with soft ambient lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9viE__W3ymzvoCTYocwcCOkRA6oxO8SZD-GwdGbVQtk9KU8knh7Fd5O4qZP0BHNhVo-eA4hUb5MblwgN_0RbOLmH1gDvG9xItvPFXhUjSkwIjRC4ypTPbzR8cI6q0hVK6rBmbcKk7DWkVNAxCzoET05_x6eykBvacnadLraJsoqgrDu1ZzGxH6iHBK8kScJLP03iy_zkaIU-CZnUTXAkMKHTAdvfgr9Ehq5GGATpxEBfY81d21ml6eh70lcimuckV7HS44ayQFp4"/>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-headline font-semibold text-lg">Raw Selvedge Denim</h3>
+<p class="text-on-surface-variant text-sm font-body">Indigo / 14oz</p>
+</div>
+<span class="font-label text-sm text-primary">$210</span>
+</div>
+</div>
+<!-- Product Card 4 -->
+<div class="group cursor-pointer translate-y-12">
+<div class="aspect-[3/4] overflow-hidden bg-surface-container mb-6">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="A male model wearing a technical navy raincoat standing in a minimalist concrete hallway with shadow play." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDdDC9aBFkUsx013kuDGu6roKllu866DIKiHo245UUcfl7l5EIMtuiUDVBq2mzrxNEjfOcvL2gd8SRLw5KJbNExgodA3icJrI4MY2_qwoTt4AADqGWh4u3BgP8kLF54enlDuoGO5SWkcMHMtIU93cgD_AEcQguxhSB1Rc9T-0tzVCq4VS4UHT9WKssndT1hhnEI5LTOhaSRaeDqSmT-X5bYjBTOQGAQm-0EuFCTcf9z2WUB8bMdL7kYXL7XVf2i2pA-Y09SiJH355o"/>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-headline font-semibold text-lg">Technical Parka</h3>
+<p class="text-on-surface-variant text-sm font-body">Navy / Water-Resistant</p>
+</div>
+<span class="font-label text-sm text-primary">$450</span>
+</div>
+</div>
+</div>
+</section>
+<!-- The Zalaris Ethos: Brand Story -->
+<section class="py-32 bg-surface-container overflow-hidden">
+<div class="max-w-[1920px] mx-auto px-12 grid grid-cols-1 md:grid-cols-2 gap-24 items-center">
+<div class="relative">
+<div class="absolute -top-12 -left-12 w-64 h-64 bg-primary/5 rounded-full blur-3xl"></div>
+<div class="relative aspect-square overflow-hidden shadow-2xl">
+<img class="w-full h-full object-cover" data-alt="High-end clothing atelier with mood boards, fabric swatches, and a focused designer working in a bright minimalist loft space." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVWU37F2cWhIPVYfSArEQaz2nE5P4M0k81cCwdRFLmAp7nUtPriSornxPY5iB_CmrTwdGJhWQ94HSqilo2QuzReI6CdBpqxpgpJlTccyJpvNu_Utl_9QJ713tdfp0DLE2DVtl2Rd8V3YzcxAWfIbx-yfd2CkuDnYBRIyTxtKIU_20BcHaRtKfwU-Y_zN1ZMg16f56khn5iE_VwaoMVE-EzLEFHbz2HFm5EUjlBSXDeJ0iJImTUE75qRd1LWOLeZVyuOn43uMVkqns"/>
+</div>
+<div class="absolute -bottom-8 -right-8 bg-white p-8 max-w-xs shadow-xl hidden md:block">
+<p class="font-headline text-primary italic font-medium leading-relaxed">
+                            "We believe the wardrobe is an extension of our professional environment—structured, efficient, and refined."
+                        </p>
+</div>
+</div>
+<div class="space-y-8">
+<span class="font-label text-xs uppercase tracking-[0.4em] text-primary">The Zalaris Ethos</span>
+<h2 class="font-headline text-5xl font-bold tracking-tight leading-tight">Architecting the Modern Uniform.</h2>
+<div class="space-y-6 text-on-surface-variant leading-relaxed text-lg">
+<p>Zalaris was founded on the principle that high-end apparel should mirror the precision of modern architecture. We don't just follow trends; we design frameworks for daily life.</p>
+<p>Every seam is a calculated line. Every fabric choice is a material study. Our commitment to sustainability isn't an option—it's the foundation upon which every piece is built.</p>
+</div>
+<div class="pt-4">
+<a class="inline-flex items-center gap-4 group" href="#">
+<span class="font-label text-xs uppercase tracking-widest font-bold">Read our story</span>
+<span class="h-[1px] w-12 bg-primary transition-all duration-300 group-hover:w-20"></span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- Featured Collections Grid: Bento Style -->
+<section class="py-24 px-12 max-w-[1920px] mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-12 grid-rows-2 gap-6 h-[800px]">
+<!-- Bento Item 1 -->
+<div class="md:col-span-8 md:row-span-1 relative group overflow-hidden bg-surface-container-low">
+<img class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000" data-alt="Abstract fashion editorial featuring light gray fabrics draped over geometric concrete shapes, soft daylight shadows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqscS-nsOXc1YXfNQpjiJs4NJfv23h0keIbjLaBMKQ2KwrC3TxLHHjeMsO-6AONPAljrVy-7m4J_yvC5e0UD0-QSQ3kchEU905S1KvTn0UGvL69Ar0C_TUWngo5-IIbt2cq6u2vLtoSNUW3mGigsjnKkWm7MTYIbxnIREbbBhDTl3u8Y9Y2c6Y3_5mh1E9f_r6F8DTvh4sHMJyzlYT61MQ5mrp0tNpx3kq9RLJFqnCoUIM9C_U__h5X1W8MtKSst0BVF9LoNXmf8M"/>
+<div class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors"></div>
+<div class="absolute bottom-10 left-10 text-white">
+<h3 class="font-headline text-4xl font-bold mb-2">The Archive</h3>
+<p class="font-body text-white/80 max-w-xs mb-6">Returning icons from our foundational years.</p>
+<button class="bg-white text-on-background px-6 py-3 text-xs uppercase tracking-widest font-bold hover:bg-primary hover:text-white transition-colors">Explore</button>
+</div>
+</div>
+<!-- Bento Item 2 -->
+<div class="md:col-span-4 md:row-span-2 relative group overflow-hidden bg-surface-container-high">
+<img class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000" data-alt="Elegant woman in a long navy coat walking through a modern urban landscape with glass buildings reflecting the sky." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6LYAdzKj8qL_SmSyc6AclRQyeuIPg1e5r5lmDbLQLKm2hfslOEyeshzJ_oklwdzmxsYpYND6egqOeopb7qLhgXU1VA3hYsMZ20q1qAbftS88Y81zZAqRcBrqVCqMnFmbgvR0_BNunncWSudiIXOQ62A-R4CrRwzGYWaintdjQsRISd_nnAM8N2vlxkOJvEoa9WdawHhiE57XxAl39slLdQAXDrBkeklz8NHLcbrXx1PUW-JPTL5QAjvm1Cr6qG4GwiqhgzFaYjHo"/>
+<div class="absolute inset-0 bg-primary/20 group-hover:bg-primary/40 transition-colors"></div>
+<div class="absolute inset-0 flex flex-col items-center justify-center text-white text-center p-12">
+<span class="font-label text-[10px] uppercase tracking-[0.5em] mb-4">Summer 2024</span>
+<h3 class="font-headline text-5xl font-extrabold mb-6 leading-tight">THE TERRAIN<br/>SERIES</h3>
+<button class="border-b-2 border-white pb-1 font-label text-xs uppercase tracking-widest hover:opacity-70">Shop Collection</button>
+</div>
+</div>
+<!-- Bento Item 3 -->
+<div class="md:col-span-4 md:row-span-1 relative group overflow-hidden bg-surface-container">
+<img class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000" data-alt="Detailed shot of a stainless steel designer watch and silver cuff links on a dark slate surface, professional and sharp." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBlzy18W-JRU8lUAtqisnHx7yRqlCg0bpgZwS9G0d97fRmno_nFbCuzUEbxJLPNbPw51xj747tXyjnGoOYxNf8uvD-UZgMYcK4MeKYIar9E5VEV1aS0X5lXo5624odnEScLblQzxS1qtQ9O-OQe_7eUCqYGJ-C8YozDsBzdFjWr19PPYHI2FjltJor92YsduQ_QC1ARAmB5Xtf7PKMZ1O8dSIV7QWa2LNdchJXqoTegHipwAFc0v7a-QGLIY2TdR95rujbznXNFSw"/>
+<div class="absolute inset-0 bg-on-background/10 group-hover:bg-on-background/30 transition-colors"></div>
+<div class="absolute bottom-8 left-8 text-white">
+<h3 class="font-headline text-2xl font-bold mb-2">Refined Accessories</h3>
+</div>
+</div>
+<!-- Bento Item 4 -->
+<div class="md:col-span-4 md:row-span-1 relative group overflow-hidden bg-surface-container-highest">
+<img class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000" data-alt="Collection of high-quality cotton shirts in gradients of blue and white, perfectly pressed and organized." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxE0fAHn7f13MQ8EXiCECJo2YSo_fm05cc5r_I5EG7n2iJ26-OuZNl7eewRGYScIZ-hu2yGay9cFd1KXqoGEPL9r7mRlntmD_FrNGa1nfkMwhv_gJ64P1RhlmWhij6F6G1ftMg30ePuW3OTGfCKjFooSv-_CUhy0nvavaDKn4R4x-H_yFX0k63P6XgbML3BY_KhLcYz-5L_gZwIIiI_81vmL_Ax5yA2Awqt2WF_yR20t7B1tS0Ve4Ruc0yuWbJkwphhEIXFt7FtDc"/>
+<div class="absolute inset-0 bg-on-background/10 group-hover:bg-on-background/30 transition-colors"></div>
+<div class="absolute bottom-8 left-8 text-white">
+<h3 class="font-headline text-2xl font-bold mb-2">The Office Core</h3>
+</div>
+</div>
+</div>
+</section>
+<!-- Newsletter / CTA -->
+<section class="py-24 bg-[#2b3437] text-white">
+<div class="max-w-4xl mx-auto px-12 text-center">
+<span class="font-label text-xs uppercase tracking-[0.5em] text-surface-variant mb-6 block">Stay Integrated</span>
+<h2 class="font-headline text-4xl md:text-5xl font-bold mb-8">Join the Zalaris Insider Circle.</h2>
+<p class="font-body text-surface-variant mb-12 text-lg">Be the first to know about new arrivals, archive restocks, and exclusive enterprise collaborations.</p>
+<form class="flex flex-col md:flex-row gap-4 max-w-lg mx-auto">
+<input class="flex-grow bg-white/5 border-b border-white/20 focus:border-white focus:ring-0 text-white font-body px-0 py-4 outline-none transition-colors" placeholder="email@enterprise.com" type="email"/>
+<button class="bg-white text-[#2b3437] px-12 py-4 font-label uppercase tracking-widest text-xs font-bold hover:bg-primary-container transition-colors">Subscribe</button>
+</form>
+</div>
+</section>
+</main>
+<!-- Footer Shell -->
+<footer class="w-full pt-24 pb-12 bg-[#eaeff1] dark:bg-slate-950">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-16 px-12 max-w-[1920px] mx-auto">
+<div>
+<div class="text-xl font-bold font-['Manrope'] mb-6">ZALARIS</div>
+<p class="font-['Inter'] text-xs uppercase tracking-widest leading-loose text-[#2b3437]/60 dark:text-slate-500">
+                    Architectural apparel for the enterprise. Engineered in Copenhagen.
+                </p>
+</div>
+<div>
+<h4 class="font-headline font-bold mb-6 text-sm uppercase tracking-widest">Shop</h4>
+<ul class="space-y-4">
+<li><a class="font-['Inter'] text-xs uppercase tracking-widest text-[#2b3437]/60 hover:text-[#545e76] transition-colors duration-200" href="#">New Arrivals</a></li>
+<li><a class="font-['Inter'] text-xs uppercase tracking-widest text-[#2b3437]/60 hover:text-[#545e76] transition-colors duration-200" href="#">Collections</a></li>
+<li><a class="font-['Inter'] text-xs uppercase tracking-widest text-[#2b3437]/60 hover:text-[#545e76] transition-colors duration-200" href="#">Archive</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-headline font-bold mb-6 text-sm uppercase tracking-widest">Company</h4>
+<ul class="space-y-4">
+<li><a class="font-['Inter'] text-xs uppercase tracking-widest text-[#2b3437]/60 hover:text-[#545e76] transition-colors duration-200" href="#">Sustainability</a></li>
+<li><a class="font-['Inter'] text-xs uppercase tracking-widest text-[#2b3437]/60 hover:text-[#545e76] transition-colors duration-200" href="#">Careers</a></li>
+<li><a class="font-['Inter'] text-xs uppercase tracking-widest text-[#2b3437]/60 hover:text-[#545e76] transition-colors duration-200" href="#">Contact</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-headline font-bold mb-6 text-sm uppercase tracking-widest">Customer Support</h4>
+<div class="flex flex-wrap gap-x-8 gap-y-4">
+<a class="font-['Inter'] text-xs uppercase tracking-widest text-[#2b3437]/60 hover:text-[#545e76] transition-colors duration-200" href="#">Privacy</a>
+<a class="font-['Inter'] text-xs uppercase tracking-widest text-[#2b3437]/60 hover:text-[#545e76] transition-colors duration-200" href="#">Terms</a>
+<a class="font-['Inter'] text-xs uppercase tracking-widest text-[#2b3437]/60 hover:text-[#545e76] transition-colors duration-200" href="#">Shipping</a>
+<a class="font-['Inter'] text-xs uppercase tracking-widest text-[#2b3437]/60 hover:text-[#545e76] transition-colors duration-200" href="#">Returns</a>
+</div>
+</div>
+</div>
+<div class="mt-24 px-12 border-t border-black/5 pt-12 flex flex-col md:flex-row justify-between items-center gap-6">
+<span class="font-['Inter'] text-xs uppercase tracking-widest text-[#2b3437]/40">© 2024 ZALARIS. ARCHITECTURAL APPAREL FOR THE ENTERPRISE.</span>
+<div class="flex gap-8">
+<span class="material-symbols-outlined text-on-surface-variant">public</span>
+<span class="material-symbols-outlined text-on-surface-variant">payments</span>
+<span class="material-symbols-outlined text-on-surface-variant">verified_user</span>
+</div>
+</div>
+</footer>
+</body></html>

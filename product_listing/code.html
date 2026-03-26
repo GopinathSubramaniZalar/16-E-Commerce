@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ZALARIS | Hoodies &amp; Jackets</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;400;500;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-tertiary-fixed-variant": "#545873",
+              "inverse-on-surface": "#9b9d9e",
+              "tertiary-container": "#dadefe",
+              "on-tertiary": "#faf8ff",
+              "on-surface-variant": "#586064",
+              "tertiary-fixed": "#dadefe",
+              "secondary": "#48617e",
+              "on-error-container": "#752121",
+              "surface-dim": "#d1dce0",
+              "tertiary": "#595e78",
+              "primary": "#545e76",
+              "on-primary-fixed-variant": "#515c73",
+              "secondary-fixed": "#d1e4ff",
+              "surface-bright": "#f8f9fa",
+              "error-dim": "#4e0309",
+              "on-error": "#fff7f6",
+              "surface-container-low": "#f1f4f6",
+              "secondary-container": "#d1e4ff",
+              "surface": "#f8f9fa",
+              "background": "#f8f9fa",
+              "error": "#9f403d",
+              "on-secondary-fixed": "#27415d",
+              "tertiary-dim": "#4d526c",
+              "outline-variant": "#abb3b7",
+              "primary-fixed-dim": "#c9d4f0",
+              "on-tertiary-fixed": "#383c55",
+              "surface-container": "#eaeff1",
+              "inverse-surface": "#0c0f10",
+              "surface-container-lowest": "#ffffff",
+              "on-background": "#2b3437",
+              "on-tertiary-container": "#4a4f69",
+              "tertiary-fixed-dim": "#ccd0ef",
+              "on-secondary": "#f7f9ff",
+              "on-secondary-fixed-variant": "#445d7b",
+              "primary-container": "#d7e2ff",
+              "primary-dim": "#48526a",
+              "surface-variant": "#dbe4e7",
+              "surface-tint": "#545e76",
+              "secondary-fixed-dim": "#bdd7f9",
+              "primary-fixed": "#d7e2ff",
+              "on-surface": "#2b3437",
+              "surface-container-high": "#e3e9ec",
+              "secondary-dim": "#3c5572",
+              "surface-container-highest": "#dbe4e7",
+              "on-primary-fixed": "#353f56",
+              "error-container": "#fe8983",
+              "outline": "#737c7f",
+              "on-secondary-container": "#3a5470",
+              "on-primary": "#f7f7ff",
+              "on-primary-container": "#475269",
+              "inverse-primary": "#d7e2ff"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .tonal-shift-surface-container-low {
+            background-color: rgba(241, 244, 246, 0.8);
+        }
+        .bg-shift-from-surface-to-container {
+            background-color: #eaeff1;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl shadow-[0_20px_40px_rgba(43,52,55,0.06)]">
+<div class="flex justify-between items-center px-12 py-6 w-full max-w-[1920px] mx-auto">
+<div class="text-2xl font-black tracking-tighter text-[#2b3437] dark:text-white font-['Manrope']">ZALARIS</div>
+<div class="hidden md:flex items-center space-x-12 font-['Manrope'] tracking-tight font-medium">
+<a class="text-[#545e76]/70 dark:text-slate-400 hover:text-[#2b3437] hover:opacity-70 transition-all duration-300 ease-out" href="#">Collections</a>
+<a class="text-[#545e76]/70 dark:text-slate-400 hover:text-[#2b3437] hover:opacity-70 transition-all duration-300 ease-out" href="#">New Arrivals</a>
+<a class="text-[#2b3437] dark:text-white border-b-2 border-[#545e76] pb-1 hover:opacity-70 transition-all duration-300 ease-out" href="#">Archive</a>
+<a class="text-[#545e76]/70 dark:text-slate-400 hover:text-[#2b3437] hover:opacity-70 transition-all duration-300 ease-out" href="#">Sustainability</a>
+</div>
+<div class="flex items-center space-x-6 text-[#545e76] dark:text-slate-300">
+<button class="scale-95 active:scale-100 transition-transform hover:opacity-70">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+</button>
+<button class="scale-95 active:scale-100 transition-transform hover:opacity-70">
+<span class="material-symbols-outlined" data-icon="shopping_bag">shopping_bag</span>
+</button>
+</div>
+</div>
+</nav>
+<main class="pt-32 pb-24 px-12 max-w-[1920px] mx-auto">
+<!-- Category Header -->
+<header class="mb-16">
+<div class="flex items-baseline space-x-4 mb-2">
+<span class="font-label text-xs uppercase tracking-widest text-on-surface-variant">Collections / Archive</span>
+</div>
+<h1 class="font-headline text-5xl font-extrabold tracking-tighter text-on-surface">Hoodies &amp; Jackets</h1>
+<p class="mt-4 text-on-surface-variant max-w-2xl leading-relaxed">
+                Architectural silhouettes engineered for the enterprise. Our outerwear collection features technical fabrics with precision tailoring, designed for the modern professional.
+            </p>
+</header>
+<div class="flex flex-col md:flex-row gap-16">
+<!-- Sidebar Filters -->
+<aside class="w-full md:w-64 flex-shrink-0">
+<div class="sticky top-40 space-y-12">
+<!-- Size Filter -->
+<section>
+<h3 class="font-headline text-sm font-bold uppercase tracking-wider mb-6">Size</h3>
+<div class="grid grid-cols-3 gap-2">
+<button class="py-3 text-xs font-medium border border-outline-variant/30 hover:border-primary transition-colors">XS</button>
+<button class="py-3 text-xs font-medium border border-primary bg-primary text-on-primary">S</button>
+<button class="py-3 text-xs font-medium border border-outline-variant/30 hover:border-primary transition-colors">M</button>
+<button class="py-3 text-xs font-medium border border-outline-variant/30 hover:border-primary transition-colors">L</button>
+<button class="py-3 text-xs font-medium border border-outline-variant/30 hover:border-primary transition-colors">XL</button>
+<button class="py-3 text-xs font-medium border border-outline-variant/30 hover:border-primary transition-colors">XXL</button>
+</div>
+</section>
+<!-- Color Filter -->
+<section>
+<h3 class="font-headline text-sm font-bold uppercase tracking-wider mb-6">Color Palette</h3>
+<div class="space-y-3">
+<label class="flex items-center space-x-3 cursor-pointer group">
+<span class="w-4 h-4 rounded-full bg-[#2b3437] ring-offset-2 ring-1 ring-transparent group-hover:ring-outline-variant transition-all"></span>
+<span class="text-sm text-on-surface-variant group-hover:text-on-surface">Obsidian Charcoal</span>
+</label>
+<label class="flex items-center space-x-3 cursor-pointer group">
+<span class="w-4 h-4 rounded-full bg-[#545e76] ring-offset-2 ring-2 ring-primary transition-all"></span>
+<span class="text-sm text-on-surface">Technical Navy</span>
+</label>
+<label class="flex items-center space-x-3 cursor-pointer group">
+<span class="w-4 h-4 rounded-full bg-[#eaeff1] ring-offset-2 ring-1 ring-transparent group-hover:ring-outline-variant transition-all"></span>
+<span class="text-sm text-on-surface-variant group-hover:text-on-surface">Arctic Bone</span>
+</label>
+<label class="flex items-center space-x-3 cursor-pointer group">
+<span class="w-4 h-4 rounded-full bg-[#737c7f] ring-offset-2 ring-1 ring-transparent group-hover:ring-outline-variant transition-all"></span>
+<span class="text-sm text-on-surface-variant group-hover:text-on-surface">Slate Graphene</span>
+</label>
+</div>
+</section>
+<!-- Price Filter -->
+<section>
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline text-sm font-bold uppercase tracking-wider">Price Range</h3>
+</div>
+<div class="h-[2px] bg-surface-container-highest relative mb-6">
+<div class="absolute h-full bg-primary left-0 right-1/4"></div>
+<div class="absolute -top-1.5 left-0 w-3 h-3 rounded-full bg-primary shadow-sm"></div>
+<div class="absolute -top-1.5 right-1/4 w-3 h-3 rounded-full bg-primary shadow-sm"></div>
+</div>
+<div class="flex justify-between text-xs font-mono text-on-surface-variant">
+<span>$120</span>
+<span>$850</span>
+</div>
+</section>
+<button class="w-full py-4 bg-on-background text-surface rounded-md font-label text-xs uppercase tracking-widest hover:opacity-90 transition-opacity">
+                        Reset Filters
+                    </button>
+</div>
+</aside>
+<!-- Product Grid -->
+<div class="flex-1">
+<div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-8">
+<!-- Product Card 1 -->
+<div class="group cursor-pointer">
+<div class="relative aspect-[3/4] overflow-hidden bg-surface-container-low mb-6">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Modern technical charcoal hoodie with minimalist details studio shot on neutral architectural background soft morning light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD435LUsHDl-n7CqthOZra6zyt2TERoMSKkibk2A_ogLd9FwrD5wLSJ-EhvshD9x1lZJoS6U2oCuFS1C2eJxLnyCieqLJF5sApGCEMt-G2d8uBiyebMEW5n28beR9xWAl2KsY8tgPTGDM0COObrYT9xTKFSGErlDNePxSqUvYbwlvuNAXbTczSPvdxSh7IULHvtEXVU6POVGeKjRW-2zprHBPJ_Adb2haTqIaL0M-WL-Lcb_jEnXOY5cYK59Vy2JFEmb990n37y4no"/>
+<div class="absolute inset-0 bg-on-background/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<button class="absolute bottom-6 left-1/2 -translate-x-1/2 px-8 py-3 bg-surface-container-lowest/90 backdrop-blur-md text-on-background text-xs font-bold uppercase tracking-widest opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+                                Quick View
+                            </button>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<p class="text-[10px] uppercase tracking-widest text-outline mb-1">Tech-Shell Series</p>
+<h4 class="font-headline font-bold text-lg text-on-surface">Modular Anorak 01</h4>
+</div>
+<span class="font-mono text-sm text-on-surface">$420</span>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="group cursor-pointer">
+<div class="relative aspect-[3/4] overflow-hidden bg-surface-container-low mb-6">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Sleek navy technical bomber jacket with matte finish and waterproof zippers architectural fashion photography style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDez6qaheaOpUskGYe_efUp7RP1iSxxUUl6ylSo7maxLnLPcnjupcSHTgCVQbbNo-0eI2S_Nx7YDSwl598OBemIGMoynwTAeoFMfhbnWM4XWRwFHDw_D7T4vp4swySUE222lG6y4mtmvNgPFnggrGAxGRH1CFlw9pR4zwIIKUp2_ACt-fI-HoYw7CDzTMcxcc9UTjbh2CxPWr8T1CyB6WBry55PSFpOQanb51qeGq-d-dCvArwb6vQq419rT7Te8EB7xKGq1HuEjsI"/>
+<div class="absolute inset-0 bg-on-background/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<button class="absolute bottom-6 left-1/2 -translate-x-1/2 px-8 py-3 bg-surface-container-lowest/90 backdrop-blur-md text-on-background text-xs font-bold uppercase tracking-widest opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+                                Quick View
+                            </button>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<p class="text-[10px] uppercase tracking-widest text-outline mb-1">Essential Archive</p>
+<h4 class="font-headline font-bold text-lg text-on-surface">Hybrid Tech Bomber</h4>
+</div>
+<span class="font-mono text-sm text-on-surface">$580</span>
+</div>
+</div>
+<!-- Product Card 3 -->
+<div class="group cursor-pointer">
+<div class="relative aspect-[3/4] overflow-hidden bg-surface-container-low mb-6">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Minimalist bone white structured zip-up hoodie made from heavy weight technical cotton in a gallery setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHkR89OxMBRTepC0k8CLRycbGecRA4BQTvWGAJe1uibNCO2nftyqQhKJhsa_zb6BuaP5XVJQPHbbXoAtTpV7g3kVsOSHwdxFMPXimNowOZxoq-ayjBxK-kAd4VDTMpB0kxRrAdfrq5vU5SftWnQo9TtiBgAFw3OISat73qKinlOI07U121tCaB3VPqU0yutmMbN2pjjGCYneJ-WZcyToEfdKnimkMWNrc9T4Ra0d3SXRS0SYruADiYm6-z4XVb0aIIS0P7O5mlYkc"/>
+<div class="absolute inset-0 bg-on-background/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<button class="absolute bottom-6 left-1/2 -translate-x-1/2 px-8 py-3 bg-surface-container-lowest/90 backdrop-blur-md text-on-background text-xs font-bold uppercase tracking-widest opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+                                Quick View
+                            </button>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<p class="text-[10px] uppercase tracking-widest text-outline mb-1">Structural Basics</p>
+<h4 class="font-headline font-bold text-lg text-on-surface">Architectural Hoodie</h4>
+</div>
+<span class="font-mono text-sm text-on-surface">$290</span>
+</div>
+</div>
+<!-- Product Card 4 -->
+<div class="group cursor-pointer">
+<div class="relative aspect-[3/4] overflow-hidden bg-surface-container-low mb-6">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Dark gray hooded trench coat with technical layered details standing against concrete architectural wall sharp shadows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbrajSRna1mVcesB9EAr5zvZz-9VRMSvN52Y-cZjghARQErCEhTneh0qfviq8UReo7jiNILGraS2pK1RJCL3t5Y6metfDFf_klIqvVI0qUZp384GTxfMmr9Iha4SjZb-z0XfgHq556_9V5TmCH69yudazpDmAuji234dYjy_1noYzR2hvHFsAQ6yTg7tnBhOXcjD7AHbJ_tGoCu8yJn9PuAqEkNhIdM23ss27uCVXWA1_sjVkKnZM_wD7Pno5YSayhAGkXe3Wbqfw"/>
+<div class="absolute inset-0 bg-on-background/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<button class="absolute bottom-6 left-1/2 -translate-x-1/2 px-8 py-3 bg-surface-container-lowest/90 backdrop-blur-md text-on-background text-xs font-bold uppercase tracking-widest opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+                                Quick View
+                            </button>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<p class="text-[10px] uppercase tracking-widest text-outline mb-1">Outerwear Lab</p>
+<h4 class="font-headline font-bold text-lg text-on-surface">Longline Utility Parka</h4>
+</div>
+<span class="font-mono text-sm text-on-surface">$745</span>
+</div>
+</div>
+<!-- Product Card 5 -->
+<div class="group cursor-pointer">
+<div class="relative aspect-[3/4] overflow-hidden bg-surface-container-low mb-6">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Deep navy field jacket with multiple utility pockets minimalist design aesthetic on stone background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCgy7oxcUH-MfpU7uEYarx1Q3b15S6_c9CODN7xZ0Q0JtLGCWyVV5Yd6Cy98mH2kcfj3wAzyRKRrS4DEBDkodNt9QE5XcANsDvzFiC_bLY5S6sUrT6m4ESNV_ZJ66COj5fUyc48RiasHalFBwjkLlisu8aPlbE1l6NCFnqah_YYSro3u0v4_Y-7NLgVNSZ48pMHme6zEAsG1wyCXSTcqzLcB-V7WZ7vw4Vmg4rLyIlMXJ-P3wW45LHJvvrSr_qqUg44-vpXQ2HCbPk"/>
+<div class="absolute inset-0 bg-on-background/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<button class="absolute bottom-6 left-1/2 -translate-x-1/2 px-8 py-3 bg-surface-container-lowest/90 backdrop-blur-md text-on-background text-xs font-bold uppercase tracking-widest opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+                                Quick View
+                            </button>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<p class="text-[10px] uppercase tracking-widest text-outline mb-1">Tech-Shell Series</p>
+<h4 class="font-headline font-bold text-lg text-on-surface">Field Jacket v2</h4>
+</div>
+<span class="font-mono text-sm text-on-surface">$520</span>
+</div>
+</div>
+<!-- Product Card 6 -->
+<div class="group cursor-pointer">
+<div class="relative aspect-[3/4] overflow-hidden bg-surface-container-low mb-6">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Slate gray oversized hoodie with dropped shoulders and thick drawstrings high contrast lighting minimal studio" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6j2POMMQrRwez9aS3BtssAIO1F0iYIlXGA7ZDbFrtmtP6ebClaCZKq0qyWnhFJM2nEdIElPtfwIQz3IsyqaFBlM7ZXXAH2o6y6CoK3SzBSKzMWov0g5eqTyyd96G7RJXECgz0zGd5Tkzw9X4MXTMsE6eRjhyO8snwbXquMnqfoCtgeas5kwt5jq9bckcImoZiPzUnoO8icurBbMqmqAWA7FpOFv4KmO4WCgd59bOd4IYO413HoePLNYCbDCpFg6sH_ARZtiiDuus"/>
+<div class="absolute inset-0 bg-on-background/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<button class="absolute bottom-6 left-1/2 -translate-x-1/2 px-8 py-3 bg-surface-container-lowest/90 backdrop-blur-md text-on-background text-xs font-bold uppercase tracking-widest opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+                                Quick View
+                            </button>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<p class="text-[10px] uppercase tracking-widest text-outline mb-1">Structural Basics</p>
+<h4 class="font-headline font-bold text-lg text-on-surface">Over-Structured Hoodie</h4>
+</div>
+<span class="font-mono text-sm text-on-surface">$310</span>
+</div>
+</div>
+</div>
+<!-- Pagination -->
+<div class="mt-24 flex justify-center items-center space-x-8">
+<button class="text-[#545e76] disabled:opacity-30" disabled="">
+<span class="material-symbols-outlined" data-icon="chevron_left">chevron_left</span>
+</button>
+<div class="flex items-center space-x-6 font-mono text-sm">
+<span class="text-on-background font-bold underline underline-offset-8">01</span>
+<span class="text-on-surface-variant hover:text-on-background transition-colors">02</span>
+<span class="text-on-surface-variant hover:text-on-background transition-colors">03</span>
+<span class="text-on-surface-variant">...</span>
+<span class="text-on-surface-variant hover:text-on-background transition-colors">08</span>
+</div>
+<button class="text-on-background hover:opacity-70 transition-opacity">
+<span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full pt-24 pb-12 bg-[#eaeff1] dark:bg-slate-950">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-16 px-12 max-w-[1920px] mx-auto">
+<div class="md:col-span-1">
+<div class="text-xl font-bold font-['Manrope'] mb-6 text-[#2b3437] dark:text-slate-200">ZALARIS</div>
+<p class="font-['Inter'] text-xs uppercase tracking-widest leading-loose text-[#2b3437]/60 dark:text-slate-500">
+                    © 2024 ZALARIS. ARCHITECTURAL APPAREL FOR THE ENTERPRISE.
+                </p>
+</div>
+<div>
+<h4 class="font-headline text-xs font-bold uppercase tracking-widest mb-8 text-[#2b3437]">Collection</h4>
+<ul class="space-y-4 font-['Inter'] text-xs uppercase tracking-widest text-[#2b3437]/60 dark:text-slate-500">
+<li><a class="hover:text-[#545e76] transition-colors duration-200" href="#">New Arrivals</a></li>
+<li><a class="text-[#545e76] font-bold" href="#">Archive</a></li>
+<li><a class="hover:text-[#545e76] transition-colors duration-200" href="#">Sustainability</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-headline text-xs font-bold uppercase tracking-widest mb-8 text-[#2b3437]">Assistance</h4>
+<ul class="space-y-4 font-['Inter'] text-xs uppercase tracking-widest text-[#2b3437]/60 dark:text-slate-500">
+<li><a class="hover:text-[#545e76] transition-colors duration-200" href="#">Privacy</a></li>
+<li><a class="hover:text-[#545e76] transition-colors duration-200" href="#">Terms</a></li>
+<li><a class="hover:text-[#545e76] transition-colors duration-200" href="#">Shipping</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-headline text-xs font-bold uppercase tracking-widest mb-8 text-[#2b3437]">Connect</h4>
+<ul class="space-y-4 font-['Inter'] text-xs uppercase tracking-widest text-[#2b3437]/60 dark:text-slate-500">
+<li><a class="hover:text-[#545e76] transition-colors duration-200" href="#">Contact</a></li>
+<li><a class="hover:text-[#545e76] transition-colors duration-200" href="#">Careers</a></li>
+<li><a class="hover:text-[#545e76] transition-colors duration-200" href="#">Instagram</a></li>
+</ul>
+</div>
+</div>
+</footer>
+</body></html>
